@@ -1,0 +1,210 @@
+/* ==========================================================================
+   BoostMe lean — design tokens (reused from v3.5 / site-v33; only the @font-face block moved to fonts.css)
+   Source: "BoostMe Visual Identity Design", Nov 2026
+           (/workspace/brand/boostme-visual-identity.pdf, 25 pp.)
+   Every literal design value lives in this file. base.css and components.css
+   reference tokens only (checked by work/lean-v2-r1/lint_tokens_lean.py).
+   [PDF]  = value read directly from the PDF (text or vector data)
+   [INF]  = inferred from the PDF layouts / proportions, needs Branding OK
+   [WEB]  = web-only engineering choice, not covered by the PDF
+   ========================================================================== */
+
+/* --- Fonts ---------------------------------------------------------------
+   Brand faces are ABC Diatype + ABC Diatype Mono (commercial licence) [PDF p.13].
+   NOT bundled. Stand-in: Geist + Geist Mono (SIL OFL 1.1, assets/fonts), self-hosted.
+   The @font-face rules live in css/fonts.css (generated; base64 data: URIs so the
+   page also works by double-click under file://). Swap: tools/embed-fonts.py.
+   The family aliases "BoostMe Sans" / "BoostMe Mono" below never change. */
+
+:root{
+  /* --- Palette [PDF p.11 "Colour in two registers"] -------------------- */
+  --c-oat:#F7F1E7;      /* everyday identity: page background            */
+  --c-ink:#281629;      /* everyday identity: text, rules, logo          */
+  --c-sky:#C0DCE5;      /* soft register: longer reading surfaces        */
+  --c-orchid:#F4B9DC;   /* soft register: longer reading surfaces        */
+  --c-citron:#F6F33D;   /* vivid accent: action / campaign               */
+  --c-ember:#FF5938;    /* vivid accent: action / campaign               */
+  --c-white:#FFFFFF;    /* [WEB] only for logo-on-photo cases            */
+
+  /* --- Colour roles --------------------------------------------------------
+     Rule [PDF p.11]: "Use one vivid accent per composition."
+     --accent is the ONE vivid colour of a page. Default Citron (as in the web
+     mockups pp.19-22). Switch a whole page with <html data-accent="ember">.
+     Ink is the only text colour (see README contrast table). */
+  --color-bg:var(--c-oat);
+  --color-text:var(--c-ink);
+  --color-rule:var(--c-ink);
+  --color-surface-1:var(--c-sky);
+  --color-surface-2:var(--c-orchid);
+  --color-surface-inverse:var(--c-ink);
+  --color-text-inverse:var(--c-oat);
+  --accent:var(--c-citron);
+  --accent-text:var(--c-ink);       /* text ON the accent: Ink only (14.39:1 / 5.45:1) */
+  --color-focus:var(--c-ink);
+  --color-focus-inverse:var(--c-citron);
+
+  /* --- Gradients [PDF p.12 "Editable gradients", pp.19-20] ----------------
+     Stops sampled from the Illustrator gradient ramps (pdftocairo -svg).
+     PDF rule: keep atmospheric colour on a separate field; set copy on Oat or
+     a solid colour when the gradient would compete with reading. */
+  --grad-dawn:linear-gradient(90deg,#F2AEE0 0%,#F3C6B1 25%,#F4DF83 50%,#F5F160 69%,#EFF269 75%,#C0DCE5 100%);  /* "Dawn", home hero p.19 */
+  --grad-warmth:linear-gradient(90deg,#FF5938 0%,#FC7D72 25%,#F9A2AB 50%,#F6C7DF 75%,#F7F1E7 100%);           /* "Warmth / change" p.12 (Ember-based) */
+  --grad-warmth-up:linear-gradient(0deg,#FF5938 0%,#FC7D72 25%,#F9A2AB 50%,#F6C7DF 75%,#F7F1E7 100%);         /* Warmth rising from the bottom edge (HEROES HOME 5) */
+  --grad-pause:linear-gradient(90deg,#F7F1E7 0%,#E3E9E6 24%,#CFE2E6 49%,#C1DBE5 69%,#C8D6E7 75%,#E2C4EC 100%); /* Positive Intelligence hero p.20 */
+
+  /* --- Type families ----------------------------------------------------- */
+  --font-sans:"BoostMe Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-mono:"BoostMe Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --fw-regular:400;      /* [PDF] only Diatype Regular / Mono Regular are used */
+  --fw-medium:500;       /* [WEB] reserve, unused in scaffold */
+
+  /* --- Type scale [INF from pp.19-22 proportions, 16px root] -------------
+     Mockup ratios (desktop): display ~5x nav text, lead ~1.5x, card title ~1.6x,
+     mono labels ~1.1x nav. Fluid between 360px and 1280px viewports. */
+  --fs-label:0.8125rem;                                 /* mono, uppercase   */
+  --fs-small:0.9375rem;                                 /* nav, buttons      */
+  --fs-body:clamp(1rem,0.95rem + 0.22vw,1.125rem);
+  --fs-lead:clamp(1.125rem,1rem + 0.55vw,1.5rem);
+  --fs-title:clamp(1.25rem,1.1rem + 0.65vw,1.75rem);    /* card / column titles */
+  --fs-h2:clamp(1.75rem,1.35rem + 1.75vw,3rem);
+  --fs-display:clamp(2.75rem,1.9rem + 3.9vw,5.75rem);   /* hero headline    */
+  --lh-display:1;          /* [INF] measured line pitch ≈ 1.0 × size */
+  --lh-heading:1.08;
+  --lh-body:1.4;           /* [INF] measured ≈ 1.35–1.45 */
+  --lh-label:1.3;
+  --ls-display:-0.025em;   /* [INF] tight grotesk headline */
+  --ls-heading:-0.015em;
+  --ls-label:0.04em;       /* [INF] mono labels, uppercase */
+  --measure:36rem;         /* [WEB] max line length for paragraphs */
+
+  /* --- Spacing (4px base) [WEB; rhythm INF from "generous spacing" p.13] - */
+  --space-1:0.25rem;
+  --space-2:0.5rem;
+  --space-3:0.75rem;
+  --space-4:1rem;
+  --space-5:1.5rem;
+  --space-6:2rem;
+  --space-7:3rem;
+  --space-8:4rem;
+  --space-9:6rem;
+  --space-10:8rem;
+  --section-gap:clamp(3rem,2rem + 4vw,6rem);
+
+  /* --- Layout / grid [INF: mockups use 1px Ink rules, shared edges p.13] - */
+  --layout-max:80rem;                                   /* 1280px content */
+  --page-pad:clamp(1.25rem,0.6rem + 2.4vw,2.5rem);
+  --grid-cols:12;
+  --grid-gap:clamp(1rem,0.7rem + 1vw,1.5rem);
+  --rule-w:1px;
+  --header-h:4.5rem;                                    /* [WEB] initial, no sticky */
+  --hero-media-ratio:1.27;                              /* [INF] p.19 gradient panel w/h */
+  --pi-media-ratio:1;
+  --hero-sign-w:62%;                                    /* [INF] sign ≈ 62% of p.19 panel width */
+  --pi-badge-w:60%;
+  --teaser-sign-w:50%;
+  --portrait-disc-w:70%;                                /* [INF] p.5 portrait disc */
+
+  /* --- Radii [PDF: every surface, button and card is square-cornered] ---- */
+  --radius-none:0;
+  --radius-round:50%;                                   /* badge disc, portrait (p.5) */
+
+  /* --- Controls [INF from pp.19-22 buttons] ------------------------------ */
+  --btn-pad-y:0.625rem;
+  --btn-pad-x:1rem;
+  --btn-gap:0.5rem;
+  --focus-w:2px;
+  --focus-offset:3px;
+  --tap-min:2.75rem;                                    /* [WEB] 44px target */
+
+  /* --- Logo [PDF vector data pp.9-10; clear space INF] -------------------
+     Sign artboard 1400 × 584.8 (ratio 2.394), monoline stroke = 4.08% of
+     width, butt caps, 90° mitred arrowhead. Clear space (INF, not stated in
+     PDF): the arrowhead height (= 22.3% of sign height) on every side.
+     Minimum size (INF): horizontal lockup ≥ 22px tall (stroke ≥ 2px). */
+  --logo-h-header:1.625rem;                             /* lockup height in header */
+  --logo-h-footer:2rem;
+  --logo-clear:0.223;                                   /* × sign height */
+  --sign-ratio:2.394;
+
+
+  /* --- v3 build additions ------------------------------------------------ */
+  --grad-soft:linear-gradient(90deg,#C0DCE5 0%,#F4B9DC 100%);   /* [COPY 1.6] Sky→Orchid discovery field */
+  --fs-numeral:clamp(7rem,4rem + 14vw,16rem);                   /* [COPY 1.3/2.2] large "7" anchor */
+  --fs-signoff:clamp(2.25rem,1.6rem + 3vw,4.5rem);              /* [COPY 1.6] "Change takes practice." */
+  --fs-quote:clamp(1.375rem,1.1rem + 1.2vw,2.125rem);
+  --fs-xs:0.8125rem;                                            /* small print, footnotes */
+  --card-min-h:20rem;                                           /* [INF] p.15 copy-card proportion */
+  --card-sign-w:4.5rem;                                         /* [INF] p.15 small sign bottom-left */
+  --badge-rotate:-18deg;                                        /* [INF] p.14 "rotated badge" */
+  --badge-w-cert:9rem;
+  --portrait-w:80%;
+  /* Confirm markers (editorial overlay, not brand design) */
+  --confirm-bg:rgba(40,22,41,0.10);                             /* Ink @10% over the surface */
+  --confirm-bg-inverse:rgba(247,241,231,0.22);                  /* Oat @22% on Ink */
+  --confirm-line:var(--c-ink);
+  --confirm-line-inverse:var(--c-oat);
+  --confirm-line-style:dashed;
+  --toggle-shadow:0 2px 10px rgba(40,22,41,0.18);
+  --z-toggle:50;
+  --z-header:40;
+  --header-offset:5.5rem;                                       /* [WEB] updated live by nav.js */
+  /* Hero visuals (HERO CONFIG) */
+  --hero-min-h:34rem;
+  --hero-text-max:38rem;
+  --hero-corner-w:52%;                                          /* [INF] sign opening out from the corner */
+  --hero-corner-w-sm:110%;
+  --hero-corner-crop:12%;
+  --hero-pattern-room:10rem;                                    /* mobile: space under text for the pattern */
+  --pattern-tile:9rem;
+  --pattern-opacity:0.5;
+  --pattern-mask:linear-gradient(to left,#000 0%,#000 10%,transparent 38%);   /* fully transparent left of 62% */
+  --hero-text-pct:56%;                                          /* text column never reaches the pattern */
+  --pattern-mask-sm:linear-gradient(to top,#000 0%,#000 35%,transparent 100%);
+
+  /* v3.3 additions */
+  --hero-text-max-wide:64rem;                                   /* corner hero: long founder headline in 3–5 lines */
+  --hero-text-pct-wide:80%;
+  --hero-corner-w-wide:42%;
+  --hero-panel-min-h:16rem;                                     /* panel hero (PI): circled sign on a separate field */
+  --hero-panel-badge-w:55%;
+  --portrait-max-md:30rem;                                      /* about portrait on tablets */
+  --strip-sign-w:1.75rem;                                       /* [COPY 1.4a] small sign before each label */
+  --pillar-col-min:7.5rem;                                      /* [COPY 2.6a] 2x2 on phones; 1 column at large text sizes */
+  --pillar-min-h:13rem;
+  --chip-min-h:13rem;                                           /* [COPY 1.1] small copy-card chips */
+  --fs-team-h:clamp(2.5rem,1.5rem + 4.6vw,6rem);                /* [COPY 1.2] "extra large" team headline */
+  --fs-numeral-team:clamp(12rem,6rem + 26vw,26rem);             /* [COPY 1.2] "7" set very large */
+  --team-pad-top:clamp(4rem,2.5rem + 6vw,9rem);
+  --team-pattern-h:clamp(16rem,10rem + 16vw,24rem);              /* growth-sign pattern strip, never under text */
+  --team-pattern-tile:12rem;
+  --team-pattern-mask:linear-gradient(to top,#000 0%,#000 40%,transparent 100%);
+
+  /* --- lean v2 additions [WEB] ------------------------------------------ */
+  --fs-display-v2:2rem;                                           /* 32px: hero headline, mobile */
+  --fs-display-v2-xs:1.75rem;                                     /* 28px: hero headline below 390px */
+  --fs-display-v2-xxs:1.625rem;                                   /* 26px: hero headline at 336px and below */
+  --fs-display-v2-md:min(3.9vw,3.25rem);                          /* ≥768px: min(3.9vw, 52px) */
+  --pi-badge-mark:2.25rem;                                        /* compact PI mark in the 2C hero badge */
+  --path-sign-stack-mt:1.7rem;                                    /* [WEB] stacked 1A sign clearance between cards */
+  --path-sign-row-ml:0.375rem;                                    /* [WEB] 1A sign nudge in the 3-up gap */
+  --path-sign-rot-stack:180deg;                                   /* 1A stacked: arrow points down the path */
+  --path-sign-rot-row:90deg;                                      /* 1A 3-up: 90° clockwise, arrow points right */
+  --hero-v2-photo-sm:9.5rem;                                   /* mobile headshot; name + photo sit above the CTA */
+  --hero-v2-photo-xs:7rem;                                     /* [WEB] tighter portrait at 360-wide / short viewports (M2) */
+  --hero-v2-photo-xxs:5.75rem;                                 /* [WEB] 320×568 fold: CTA, For-links and proof must fit */
+  --hero-v2-photo:22rem;
+  --hero-v2-gap:clamp(1.5rem,1rem + 2vw,4rem);
+  --section-gap-v2:clamp(4rem,2.5rem + 5vw,8rem);
+  --quote-card-min-h:14rem;
+
+  /* --- Motion [WEB] ------------------------------------------------------ */
+  --motion-fast:150ms;
+  --motion-draw:1.5s;                                             /* [WEB] path connector draws once on scroll-in */
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* --- Breakpoints (reference only; CSS can't use vars in @media) -------
+     sm 40rem (640) · md 48rem (768) · lg 60rem (960) · xl 80rem (1280) */
+}
+
+/* One-vivid-accent switch: whole page uses Ember instead of Citron. */
+:root[data-accent="ember"]{ --accent:var(--c-ember); }
