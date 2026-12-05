@@ -181,4 +181,24 @@
     },{threshold:0.5, rootMargin:'0px 0px -25% 0px'});
     marks.forEach(function(el){ io.observe(el); });
   })();
+
+  /* 9 hero logo lockup (r10): the animation is pure CSS and starts on load. If the lockup sits
+     mostly below the fold (stacked layout on a short screen), hold it at its first frame until
+     half of it is on screen, then let it play once. No JS, reduced motion and forced colours show
+     the complete static lockup (CSS only). */
+  (function(){
+    var el=document.querySelector('.hero-logo');
+    if(!el||reduced()||!('IntersectionObserver' in window)) return;
+    if(window.matchMedia&&window.matchMedia('(forced-colors: active)').matches) return;
+    var r=el.getBoundingClientRect();
+    var seen=Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0);
+    if(seen>=r.height*0.5) return;
+    el.classList.add('is-wait');
+    var io=new IntersectionObserver(function(ents){
+      for(var i=0;i<ents.length;i++){
+        if(ents[i].isIntersecting){ el.classList.remove('is-wait'); io.disconnect(); break; }
+      }
+    },{threshold:0.5});
+    io.observe(el);
+  })();
 })();

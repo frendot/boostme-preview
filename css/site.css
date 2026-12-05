@@ -261,9 +261,15 @@ h3,
    Airy one-page layout. One vivid accent (Citron) on the CTAs only.
    Offer and testimonial cards use soft Sky / Orchid / Oat tints, not a second vivid colour. */
 .hero--v2{padding-block:var(--space-6) var(--space-7);}
-.hero-v2{display:grid; gap:var(--hero-v2-gap); align-items:center; grid-template-areas:"person" "text";}
+.hero--v2{background:var(--grad-hero-v2);}
+.hero-v2{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--hero-v2-gap); align-items:center; grid-template-areas:"person" "text" "logo";}
 .hero-v2__person{grid-area:person; justify-self:center; text-align:center; margin:0; max-width:var(--hero-v2-photo-sm);}
 .hero-v2__text{grid-area:text;}
+/* r10: stacked logo lockup; below the proof line when stacked (keeps the 320x568 fold), centred band above the columns from 768px. */
+.hero-logo{grid-area:logo; justify-self:center; width:var(--hero-logo-w); max-width:100%; min-width:0; color:var(--c-ink); line-height:0;}
+.hero-logo__svg{display:block; width:100%; height:auto; aspect-ratio:var(--hero-logo-ratio);}
+/* r10: Citron fails 3:1 on the yellow belt of the gradient, so the hero CTA is Ink with an Oat label (header Book a call stays Citron). */
+.hero--v2 .btn--accent{background:var(--c-ink); color:var(--c-oat); border-color:var(--c-ink);}
 .hero-v2__person picture img{width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:center; border-radius:var(--radius-round);}
 .hero-v2__name{margin-top:var(--space-3);}
 .hero-v2__text > * + *{margin-top:var(--space-5);}
@@ -284,7 +290,8 @@ h3,
 }
 @media (min-width:48rem){
 .hero--v2{padding-block:var(--space-8) var(--section-gap-v2);}
-.hero-v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"text person"; gap:var(--space-8);}
+.hero-v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"logo logo" "text person"; gap:var(--space-6) var(--space-8);}
+.hero-logo{width:var(--hero-logo-w-wide);}
 .hero-v2__person{justify-self:end; max-width:var(--hero-v2-photo); text-align:end;}
 .hero-v2__person picture img{width:var(--hero-v2-photo);}
 .hero-v2__text > * + *{margin-top:var(--space-5);}
@@ -384,7 +391,24 @@ h3,
 .hero-v2__person picture img{width:var(--hero-v2-photo-xxs); margin-inline:auto;}
 }
 
+/* r10 logo: play once on load, then hold. Default (no-JS, reduced motion, forced colours) is the complete static lockup. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+html.js .hl-d{stroke-dasharray:1 2; animation:hl-draw var(--hl-dur) var(--logo-ease) var(--hl-delay) backwards;}
+html.js .hl-d-wing{--hl-dur:var(--logo-wing-dur); --hl-delay:var(--logo-wing-delay);}
+html.js .hl-d-stem{--hl-dur:var(--logo-stem-dur); --hl-delay:var(--logo-stem-delay);}
+html.js .hl-d-in{--hl-dur:var(--logo-in-dur); --hl-delay:var(--logo-in-delay);}
+html.js .hl-d-out{--hl-dur:var(--logo-out-dur); --hl-delay:var(--logo-out-delay);}
+html.js .hl-m-wipe{transform-box:fill-box; transform-origin:0 50%; animation:hl-wipe var(--logo-word-dur) var(--logo-ease) var(--logo-word-delay) backwards;}
+html.js .hl-word{animation:hl-fade var(--logo-word-dur) var(--logo-ease) var(--logo-word-delay) backwards;}
+html.js .hl-sub{animation:hl-fade var(--logo-sub-dur) var(--logo-ease) var(--logo-sub-delay) backwards;}
+html.js .hero-logo.is-wait *{animation-play-state:paused;}
+@keyframes hl-draw{from{stroke-dashoffset:1;} to{stroke-dashoffset:0;}}
+@keyframes hl-wipe{from{transform:scaleX(0);} to{transform:scaleX(1);}}
+@keyframes hl-fade{from{opacity:0;} to{opacity:1;}}
+}
+
 @media (forced-colors:active){
+.hero--v2{background:Canvas; background-image:none;}
 .path-connector__stroke{transition:none; stroke-dashoffset:0;}
 .pi-badge{border:var(--rule-w) solid CanvasText; background:Canvas; color:CanvasText;}
 }
