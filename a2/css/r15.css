@@ -1,0 +1,180 @@
+/* r15 SLIDE STYLE (alternative, local only). Visual restyle of r14 to match the BoostMe slide template.
+   Oat base, Ink for type, structure and two full-bleed Ink sections (closing + footer), Ember as the single vivid accent.
+   Sky / Orchid appear only inside the offer-card illustrations; Citron is gone (Venn center recolored to Ember).
+   Colors: brand palette only. No copy, link, form or JS behavior is changed. */
+:root{
+  --accent:var(--c-ember);
+  --r15-line:rgba(40,22,41,.16);        /* thin Ink hairlines, like the frame lines on the slides */
+  --r15-btn-r:999px;                    /* slide buttons are pills; set to 0 for the square brand-guide button */
+  --r15-h2:clamp(2rem,1.4rem + 2.6vw,3.75rem);
+  --r15-pad:var(--page-pad);
+}
+body{background:var(--c-oat);}
+html{background:var(--c-oat);}
+
+/* ---- Frame lines (slide frame) ---- */
+main{position:relative;}
+main::before,main::after{content:""; position:absolute; top:0; bottom:0; width:1px; background:var(--r15-line); z-index:0; pointer-events:none;
+  left:calc(max(var(--page-pad), (100% - var(--layout-max)) / 2) - min(.75rem, var(--page-pad) / 2));}
+main::after{left:auto; right:calc(max(var(--page-pad), (100% - var(--layout-max)) / 2) - min(.75rem, var(--page-pad) / 2));}
+main > section{position:relative; z-index:1;}
+main > section + section{border-top:1px solid var(--r15-line);}
+.clients-strip,.section--proof{border-bottom:0;}
+
+/* ---- Buttons ---- */
+.btn{border-radius:var(--r15-btn-r); padding-inline:1.35rem; font-weight:500;}
+.btn--accent,.hero--v2 .btn--accent,.signoff-block .btn--accent,.site-header .btn--accent{background:var(--c-ember); color:var(--c-ink); border:1px solid var(--c-ember);}
+.btn--accent:hover{filter:none; background:var(--c-ink); border-color:var(--c-ink); color:var(--c-oat); text-decoration:none;}
+.signoff-block .btn--accent:hover{background:var(--c-oat); border-color:var(--c-oat); color:var(--c-ink);}
+.btn:focus-visible,a:focus-visible{outline-color:var(--c-ink);}
+
+/* ---- Header: Oat, Ink logo, hairline ---- */
+.site-header{background:var(--c-oat); color:var(--c-ink); border-bottom:1px solid var(--r15-line);}
+.site-header :focus-visible{outline-color:var(--c-ink);}
+.js .site-nav li,.site-nav li{border-top-color:var(--r15-line);}
+.site-nav a:not(.btn){font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase;}
+.site-nav a:not(.btn):hover{color:var(--c-ember);}
+.site-nav a.btn{font-family:var(--font-sans); font-size:var(--fs-small); text-transform:none; letter-spacing:0;}
+.site-header .btn--accent{color:var(--c-ink);}
+.nav-toggle{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase;}
+
+/* ---- Hero: flat Oat, no gradient ---- */
+.hero--v2{background:transparent; background-image:none;}
+.hero-logo{color:var(--c-ink);}
+.hero-logo__svg > svg{color:var(--c-ember);}   /* the growth sign in Ember, wordmark stays Ink (like the big sign on slide 1) */
+.hero--v2 h1{font-weight:400; letter-spacing:-.035em;}
+.hero-v2__text > .label,.hero-cta__label{color:var(--c-ink);}
+.hero-v2__text > .label::before{content:""; display:inline-block; width:.6rem; height:.6rem; border-radius:50%; background:var(--c-ember); margin-right:.6rem; vertical-align:.02em;}
+.hero-cta__label{padding-top:var(--space-4); border-top:1px solid var(--r15-line);}
+.hero-v2__name{border-top:1px solid var(--r15-line); padding-top:var(--space-3);}
+.pi-badge{background:transparent; border:1px solid var(--r15-line); font-family:var(--font-mono); font-size:var(--fs-xs); letter-spacing:.02em;}
+.hero-v2__person picture img{border-radius:50%; outline:1px solid var(--c-ink); outline-offset:.5rem;}
+
+/* ---- Clients strip: statement ---- */
+.clients-strip .container{padding-block:var(--space-7);}
+.clients-strip__text{font-size:var(--fs-lead); line-height:1.35; max-width:44rem; letter-spacing:-.01em;}
+
+/* ---- Section labels / headings ---- */
+.section{padding-block:clamp(4rem,2.5rem + 5vw,7.5rem);}
+.section__h,#ways .section__h{font-size:var(--r15-h2); line-height:1.04; letter-spacing:-.03em; max-width:20ch; text-wrap:balance; margin-top:var(--space-4);}
+#ways > .container::before{content:"Ways to work"; display:block; font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--c-ink);}
+#ways > .container::before{padding-bottom:0;}
+.section--proof .section__h,#testimonials-h{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; max-width:none; margin-top:0; line-height:var(--lh-label);}
+.ways__intro{font-size:var(--fs-lead); line-height:1.4; max-width:40rem; margin-top:var(--space-5);}
+.ways__wp{font-weight:400; font-size:var(--fs-lead); max-width:40rem; padding-left:var(--space-4); border-left:2px solid var(--c-ember); margin:var(--space-6) 0 var(--space-6);}
+.ways__close{font-size:var(--fs-title); letter-spacing:-.02em; margin-top:var(--space-7); padding-top:var(--space-4); border-top:1px solid var(--r15-line);}
+
+/* ---- Testimonials: slide-7 quote style (Ember dot, large Geist, mono caption) ---- */
+.section--proof{padding-block:var(--space-8);}
+.illus-fig--band{margin-top:var(--space-6); border-top:1px solid var(--r15-line); border-bottom:1px solid var(--r15-line);}
+.quotes{margin-top:var(--space-6); gap:0; border-top:0;}
+.quote-card{outline:0; background:transparent; padding:var(--space-5) var(--space-5) var(--space-5) 0; min-height:0; gap:var(--space-4);}
+.quote-card::before{content:""; width:.9rem; height:.9rem; border-radius:50%; background:var(--c-ember); flex:none;}
+.quote-card blockquote p{font-size:clamp(1.25rem,1.05rem + .8vw,1.65rem); line-height:1.25; letter-spacing:-.015em;}
+.quote-card figcaption{border-top:1px solid var(--r15-line);}
+@media (min-width:60rem){
+  .quotes > li + li .quote-card{padding-left:var(--space-5); border-left:1px solid var(--r15-line);}
+}
+@media (max-width:59.99rem){
+  .quotes > li + li .quote-card{border-top:1px solid var(--r15-line);}
+}
+.section--proof .quote-card blockquote p{font-size:clamp(1.25rem,1.05rem + .8vw,1.65rem);}
+
+/* ---- Offer cards: thin frame, Oat; Ember only on the featured card ---- */
+.card,.card--sky,.card--orchid,.card--oat{background:var(--c-oat); color:var(--c-ink); outline:0; border:1px solid var(--c-ink); box-shadow:none;}
+.card__label{border-bottom-color:var(--r15-line);}
+.card__tag{border:0; background:var(--c-ink); color:var(--c-oat); border-radius:var(--r15-btn-r); padding:.1rem .6rem; letter-spacing:.04em;}
+.card__title{font-size:clamp(1.35rem,1.1rem + .7vw,1.75rem); letter-spacing:-.02em;}
+.card__facts dt{color:var(--c-ink); opacity:.75;}
+.card__incl-h{border-top-color:var(--r15-line);}
+.card__incl li::before{color:var(--c-ember);}
+.cards--path{margin-top:var(--space-6);}
+.path-connector{color:var(--c-ink);}
+/* featured card: the 7-week program carries the single Ember number (the slide's Ember price) */
+.cards--path > li:nth-child(2){border-top:3px solid var(--c-ember);}
+.card__proof{margin-top:var(--space-4); padding-top:var(--space-4); border-top:1px solid var(--r15-line); font-size:.78rem; letter-spacing:.01em; line-height:1.5;}
+.card__proof::before{content:"2\00D7"; display:block; font-family:var(--font-sans); font-size:clamp(4rem,3rem + 3vw,6rem); line-height:.9; letter-spacing:-.04em; color:var(--c-ember); text-transform:none; margin-bottom:var(--space-3);}
+@supports (content:"a" / "b"){.card__proof::before{content:"2\00D7" / "";}}
+.card__proof a{text-decoration-color:var(--c-ember);}
+
+/* Four Pillars: Ink card, process row (slide 8: numbered columns with Ember numerals) */
+.cards--path .card--wide{background:var(--c-ink); color:var(--c-oat); border-color:var(--c-ink);}
+.card--wide .card__label{border-bottom-color:rgba(247,241,231,.28);}
+.card--wide .card__incl-h{border-top-color:rgba(247,241,231,.28);}
+.card--wide .card__pillars{counter-reset:pillar;}
+.card--wide .card__pillars li{counter-increment:pillar; padding-top:var(--space-3); border-top:1px solid rgba(247,241,231,.28); font-size:var(--fs-small); line-height:1.4;}
+.card--wide .card__pillars li::before{content:"0" counter(pillar); display:block; font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); color:var(--c-ember); margin-bottom:var(--space-2);}
+.card--wide .card__pillars b{display:block; font-size:var(--fs-lead); letter-spacing:-.015em; font-weight:400; margin-bottom:var(--space-2); color:var(--c-oat);}
+@container (min-width:60rem){
+  #ways .cards--path .card--wide{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); grid-template-rows:auto auto 1fr auto; column-gap:var(--space-7); row-gap:var(--space-3); align-items:start; padding:var(--space-6);}
+  #ways .cards--path .card--wide .card__main{display:contents;}
+  #ways .cards--path .card--wide .card__main > .card__label{grid-column:1; grid-row:1;}
+  #ways .cards--path .card--wide .card__main > .card__title{grid-column:1; grid-row:2;}
+  #ways .cards--path .card--wide .card__main > p{grid-column:1; grid-row:3;}
+  #ways .cards--path .card--wide .card__side{grid-column:2; grid-row:1 / span 3;}
+  #ways .cards--path .card--wide .card__pillars{grid-column:1 / -1; grid-row:4; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-5); margin-top:var(--space-5);}
+}
+@container (min-width:36rem) and (max-width:59.99rem){
+  .card--wide .card__pillars{grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4);}
+}
+.card--wide .card__incl li::before{color:var(--c-ember);}
+
+/* ---- White paper download: Oat with frame, Ember action ---- */
+.wp{background:transparent; color:var(--c-ink);}
+.wp__title{font-size:var(--r15-h2); letter-spacing:-.03em; line-height:1.04;}
+.wp .label{display:block; padding-bottom:var(--space-2);}
+.wp .label::before{content:""; display:inline-block; width:.6rem; height:.6rem; border-radius:50%; background:var(--c-ember); margin-right:.6rem;}
+.wp__action{border:1px solid var(--c-ink); padding:var(--space-5);}
+.wp-field input{background:var(--c-oat); border:1px solid var(--c-ink); border-radius:0;}
+.wp-field input:focus-visible{outline:2px solid var(--c-ember); outline-offset:2px;}
+.wp-consent input{accent-color:var(--c-ember);}
+.wp-submit.btn{background:var(--c-ember); color:var(--c-ink); border:1px solid var(--c-ember);}
+.wp-submit.btn:hover{background:var(--c-ink); border-color:var(--c-ink); color:var(--c-oat); text-decoration:none;}
+.wp :focus-visible{outline-color:var(--c-ink);}
+.wp-thanks{background:transparent; border:0; padding:0;}
+.wp-error{background:transparent; border:1px solid var(--c-ink); border-left:4px solid var(--c-ember);}
+
+/* ---- About / Venn ---- */
+#about .label{display:block;}
+.pullquote blockquote p{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem); line-height:1.08; letter-spacing:-.03em;}
+.with-leily{max-width:none;}
+.with-leily .pullquote{max-width:46rem;}
+.venn svg > circle:nth-of-type(1){fill:transparent;}
+.venn svg > circle:nth-of-type(2){fill:transparent; mix-blend-mode:normal!important;}
+.venn svg > circle:nth-of-type(3){fill:transparent; fill-opacity:1;}
+.venn svg g[clip-path] g[clip-path] circle{fill:var(--c-ember); stroke:var(--c-ink);}
+.venn svg circle{stroke-width:1.5;}
+.ix-bio{font-size:var(--fs-lead); letter-spacing:-.01em;}
+.ix-culture{border-top-color:var(--r15-line);}
+
+/* ---- Closing + footer: one full-bleed flat Ink block ---- */
+.signoff-block{background:var(--c-ink); color:var(--c-oat); border-top:0!important; padding-block:clamp(5rem,3rem + 6vw,9rem) clamp(3rem,2rem + 3vw,5rem);}
+.signoff-block .cta-field{background:transparent; padding:0;}
+.signoff-block .cta-panel{background:transparent; padding:0; max-width:none; display:grid; gap:var(--space-5);}
+.signoff-block .cta-panel > * + *{margin-top:0;}
+.signoff-block .cta-panel h2{font-size:clamp(2.75rem,1.6rem + 5.5vw,7rem); line-height:.98; letter-spacing:-.04em; max-width:14ch; text-wrap:balance;}
+.signoff-block .cta-panel > p:not(.small){font-size:var(--fs-lead); max-width:36rem;}
+.signoff-block .cta-panel .small{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; padding-top:var(--space-4); border-top:1px solid rgba(247,241,231,.28); max-width:36rem; line-height:1.6;}
+.signoff-block .cta-panel .small a{text-decoration-color:var(--c-ember);}
+.signoff-block :focus-visible{outline-color:var(--c-ember);}
+.signoff{margin-top:var(--space-9); color:var(--c-oat); font-size:clamp(1.5rem,1.2rem + 1.4vw,2.25rem); letter-spacing:-.02em; line-height:1.1; padding-top:var(--space-5); border-top:1px solid rgba(247,241,231,.28);}
+.signoff::after{content:""; display:inline-block; width:.5rem; height:.5rem; border-radius:50%; background:var(--c-ember); margin-left:.5rem;}
+@media (min-width:60rem){
+  .signoff-block .cta-panel{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); column-gap:var(--space-8); align-items:end;}
+  .signoff-block .cta-panel h2{grid-column:1; grid-row:1 / span 3;}
+  .signoff-block .cta-panel > :not(h2){grid-column:2;}
+}
+.site-footer{background:var(--c-ink); color:var(--c-oat); border-top:1px solid rgba(247,241,231,.28); margin-top:0;}
+.site-footer__small{border-top-color:rgba(247,241,231,.28);}
+.site-footer__legal a:hover{color:var(--c-ember);}
+.site-footer::after{opacity:.28;}
+main > .signoff-block{border-top:0;}
+@media (max-width:47.99rem){
+  .signoff-block .cta-panel h2{font-size:clamp(2.4rem,11vw,3.5rem);}
+}
+
+/* ---- Legal pages ---- */
+.legal{background:var(--c-oat);}
+.legal-back{color:var(--c-ink);}
+.card--wide .card__side > .illus-fig--wide img{aspect-ratio:21 / 9; object-fit:contain;}
+@media (max-width:47.99rem){.hero-v2__person picture img{outline-offset:.3rem;}}

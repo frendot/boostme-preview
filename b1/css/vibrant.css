@@ -1,0 +1,22 @@
+/* r13 VIBRANT v2 (alternative, local only). Colour only: no layout, spacing or text changes.
+   Every colour is from the Studio Melli "BoostMe Visual Identity Design" palette (p.11):
+     Oat #F7F1E7 · Ink #281629 · Sky #C0DCE5 · Orchid #F4B9DC · Citron #F6F33D · Ember #FF5938
+   Founder feedback on v1: likes the Ink top bar; "yellow brown yellow brown is too much";
+   the hero design with the top bar and the Four Pillars card in Ink.
+   v2: Ink only in the header, the Four Pillars card and the footer. Everything else is r13 (light).
+   The founder's r10 hero gradient is unchanged. */
+
+/* 1. Ink header (kept from v1), with the brand's Oat logo files. Citron "Book a call" = small accent. */
+.site-header{background:var(--c-ink); color:var(--c-oat); border-bottom-color:var(--c-ink);}
+.site-header .btn--accent{background:var(--c-ember); color:var(--c-ink); border-color:var(--c-ember);}
+.site-header :focus-visible{outline-color:var(--c-ember);}
+.js .site-nav li{border-top-color:var(--c-oat);}
+
+/* 2. Four Pillars (wide Team Building) card: Ink with Oat text. Cards 1-3 stay as r13 (Sky / Orchid / Oat). */
+.cards--path .card--wide{background:var(--c-ink); color:var(--c-oat);}
+.cards--path .card--wide :focus-visible{outline-color:var(--c-ember);}
+
+/* 3. Ink footer (bookend with the header), with the Oat logo file */
+.site-footer{background:var(--c-ink); color:var(--c-oat); border-top-color:var(--c-ink);}
+.site-footer__small{border-top-color:var(--c-oat);}
+.site-footer :focus-visible{outline-color:var(--c-ember);}

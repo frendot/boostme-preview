@@ -1,0 +1,40 @@
+/* r13: offer cards from the price lists (no prices), 4-card path, venn labels, clients strip */
+.clients-strip__text{max-width:60rem;}
+/* card content blocks */
+.cards--path .card .card__facts{margin:0; display:grid; gap:var(--space-2); font-size:var(--fs-small); line-height:var(--lh-body);}
+.card__facts div{display:grid; gap:0;}
+.card__facts dt{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase;}
+.card__facts dd{margin:0; overflow-wrap:normal; word-break:normal; hyphens:manual; -webkit-hyphens:manual;}
+.card__incl{margin-top:var(--space-1);}
+.card__incl-h{font-family:var(--font-mono); font-size:var(--fs-label)!important; letter-spacing:var(--ls-label); text-transform:uppercase; padding-top:var(--space-2); border-top:var(--rule-w) solid currentColor;}
+.card__incl ul{margin:var(--space-2) 0 0; padding:0; list-style:none; display:grid; gap:var(--space-2); font-size:var(--fs-small); line-height:var(--lh-body);}
+.card__incl li{position:relative; padding-left:1.1em; overflow-wrap:normal; word-break:normal; hyphens:manual; -webkit-hyphens:manual;}
+.card__incl li::before{content:"–"; position:absolute; left:0;}
+.cards--path .card .card__note{margin-top:auto;}
+/* 4th card: full width tailored team-building card */
+.card__pillars{list-style:none; margin:var(--space-3) 0 0; padding:0; display:grid; gap:var(--space-2); font-size:var(--fs-small); line-height:var(--lh-body);}
+.card__pillars li{display:block;}
+.card__pillars b{font-weight:600;}
+.card--wide .card__main,.card--wide .card__side{display:flex; flex-direction:column; gap:var(--space-3); min-width:0;}
+.card--wide .card__incl{margin-top:0;}
+@container (min-width:60rem){
+  #ways .cards--path .card--wide{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:var(--space-7); align-items:start;}
+  #ways .cards--path .card--wide .card__incl-h{border-top:0; padding-top:0;}
+  #ways .cards--path{row-gap:var(--space-5);}
+}
+/* the arrow row-gap: the stacked connector sits below cards 1-2 only (card 3 and 4 have none) */
+.cards--path{row-gap:var(--space-5);}
+@container (max-width:59.99rem){
+  #ways .cards--path > li:has(.path-connector){margin-bottom:calc(var(--card-sign-w) + var(--space-3) - var(--space-5));}
+}
+/* testimonial cards: equal height in a row */
+.quotes > li{display:flex;}
+.quotes > li > .quote-card{flex:1;}
+/* venn labels: bold title + lighter subtitle, sized to fit inside the circles */
+.venn__l{display:flex; flex-direction:column; align-items:center; gap:.15em; line-height:1.12; font-size:clamp(.8125rem,.6rem + .9vw,1.125rem); width:30%;}
+.venn__l b{font-weight:600; display:block;}
+.venn__l i{font-style:normal; font-weight:400; font-size:.88em; display:block;}
+.venn__l--od{left:50%; top:16%; width:36%;}
+.venn__l--emp{left:20%; top:77%; width:30%;}
+.venn__l--coa{left:80%; top:77%; width:30%;}
+.nobr{white-space:nowrap;}

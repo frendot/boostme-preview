@@ -1,0 +1,41 @@
+/* CWB-takeaways mock (local only). Tokens only; no new colours. */
+.btn--ghost{background:transparent; color:var(--c-ink); border:var(--rule-w) solid var(--c-ink);}
+.btn--ghost:hover{background:var(--c-ink); color:var(--c-oat); text-decoration:none;}
+.btn{min-height:2.75rem;}
+.hero-cta{display:grid; gap:var(--space-3);}
+.hero-cta__label{margin:0;}
+.hero-cta__row{display:flex; flex-wrap:wrap; gap:var(--space-3);}
+.hero-cta__row .btn{flex:0 1 auto;}
+/* proof under hero */
+.section--proof{padding-block:var(--space-8) var(--space-7); border-bottom:var(--rule-w) solid var(--c-ink);}
+.section--proof .quotes{margin-top:var(--space-5);}
+.section--proof .quote-card{min-height:0; padding:var(--space-4) var(--space-5);}
+.section--proof .quote-card blockquote p{font-size:var(--fs-body);}
+.section--proof .section__h{font-size:var(--fs-title);}
+/* statement band */
+.statement{background:var(--c-ink); color:var(--c-oat);}
+.statement__grid{display:grid; gap:var(--space-5); max-width:60rem;}
+.statement h2{font-size:var(--fs-h2); line-height:1.08; max-width:22ch; text-wrap:balance; color:var(--c-oat);}
+.statement p{max-width:var(--measure); font-size:var(--fs-lead); line-height:1.4; color:var(--c-oat);}
+.statement__sign{display:block; width:6rem; height:auto;}
+@media (forced-colors:active){.statement{background:Canvas;color:CanvasText}.statement h2,.statement p{color:CanvasText}.statement__sign path{stroke:CanvasText}}
+/* mobile: compact person row so the headline and both buttons start high on the first screen */
+@media (max-width:47.99rem){
+  .hero--v2{padding-block:var(--space-4) var(--space-5);}
+  .hero-v2__person{display:grid; grid-template-columns:5.5rem minmax(0,1fr); column-gap:var(--space-4); align-items:center; text-align:left; justify-self:stretch; max-width:100%;}
+  .hero-v2__person picture{grid-row:1 / span 2;}
+  .hero-v2__person picture img{width:5.5rem; margin:0;}
+  .hero-v2__name{margin-top:0; align-self:end;}
+  .pi-badge{margin-top:var(--space-2); align-self:start; justify-self:start; font-size:var(--fs-xs);}
+  .hero-cta__row{flex-direction:column; align-items:stretch;}
+  .hero-cta__row .btn{justify-content:space-between;}
+}
+/* corporate: clients line directly under hero */
+.clients-strip{border-bottom:var(--rule-w) solid var(--c-ink);}
+.clients-strip .container{padding-block:var(--space-5);}
+.clients-strip__text{max-width:60rem; margin:0; font-size:var(--fs-small);}
+.clients-strip .who__clients{margin-top:0;}
+/* intercultural line under the D2 bio, grouped with the languages line */
+.ix-culture{margin-top:var(--space-5); padding-top:var(--space-4); border-top:var(--rule-w) solid var(--c-ink);}
+.ix-culture__text{margin:0;}
+.ix-culture .ix-lang{margin-top:var(--space-3);}

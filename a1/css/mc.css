@@ -1,0 +1,45 @@
+/* My coaching page (shared layout). Content from boostme.ch/copy-of-coaching. Brand colors only. */
+.mc-hero{padding-block:clamp(3rem,2rem + 4vw,6rem);}
+.mc-hero__grid{display:grid; gap:var(--space-6); align-items:center;}
+.mc-hero__text > * + *{margin-top:var(--space-4);}
+.mc-hero h1{font-size:clamp(2.5rem,1.6rem + 4vw,5rem); line-height:1; letter-spacing:-.03em; text-wrap:balance;}
+.mc-lead{font-size:var(--fs-lead); line-height:1.35;}
+.mc-hl{font-weight:500;}
+.mc-photo{margin:0; justify-self:center; width:min(100%,24rem);}
+.mc-photo img{display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover;}
+.mc-photo--circle img{border-radius:50%;}
+.mc-photo--small{width:min(100%,16rem);}
+.mc-label{display:block;}
+.mc-cta{margin-top:var(--space-5);}
+.mc-how__grid{display:grid; gap:var(--space-6); margin-top:var(--space-6);}
+.mc-h3{font-size:var(--fs-title); line-height:1.15; letter-spacing:-.015em; max-width:28ch;}
+.mc-steps{counter-reset:step; margin:var(--space-5) 0 0; padding:0; list-style:none; display:grid; gap:var(--space-4);}
+.mc-steps li{counter-increment:step; display:grid; grid-template-columns:2.5rem minmax(0,1fr); gap:var(--space-3); padding-top:var(--space-4); border-top:1px solid currentColor;}
+.mc-steps li::before{content:"0" counter(step); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); padding-top:.2rem;}
+.mc-steps p{max-width:none;}
+.mc-nuggets{margin-top:var(--space-4); font-size:var(--fs-body);}
+.mc-helped__head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:var(--space-5);}
+.mc-cards{display:grid; gap:var(--grid-gap); margin-top:var(--space-6); grid-template-columns:minmax(0,1fr);}
+.mc-card{padding:var(--space-5); display:flex; flex-direction:column; gap:var(--space-3);}
+.mc-card h3{font-size:var(--fs-title); letter-spacing:-.015em; padding-bottom:var(--space-3); border-bottom:1px solid currentColor;}
+.mc-card ul{margin:0; padding:0; list-style:none; display:grid; gap:var(--space-2); font-size:var(--fs-small); line-height:1.4;}
+.mc-card li{position:relative; padding-left:1.1em;}
+.mc-card li::before{content:"–"; position:absolute; left:0;}
+.site-nav a[aria-current="page"]{text-decoration:underline; text-underline-offset:.35em;}
+@media (min-width:40rem){.mc-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (min-width:60rem){
+  .mc-hero__grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); column-gap:var(--space-8);}
+  .mc-photo{justify-self:end;}
+  .mc-how__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); column-gap:var(--space-8); align-items:start;}
+  .mc-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+/* Variant 1 (r14 look): soft gradient field behind the intro, Ember action, Sky / Orchid / Oat cards */
+.mc-hero{background:var(--grad-hero-v2);}
+.mc-btn{background:var(--c-ember)!important; color:var(--c-ink)!important; border:1px solid var(--c-ink)!important;}
+.mc-how{border-top:1px solid var(--c-ink);}
+.mc-how__col--team{background:var(--c-sky); padding:var(--space-5);}
+.mc-helped{border-top:1px solid var(--c-ink);}
+.mc-cards > li:nth-child(3n+1){background:var(--c-sky);}
+.mc-cards > li:nth-child(3n+2){background:var(--c-orchid);}
+.mc-cards > li:nth-child(3n+3){background:var(--c-oat); outline:1px solid var(--c-ink); outline-offset:-1px;}
+.mc-photo--circle img{outline:0;}

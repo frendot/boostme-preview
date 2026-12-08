@@ -1,0 +1,8 @@
+/* B variants: bold wordmark (brand guide vector, p.2) in header and footer; gradient portraits. */
+.brand img{height:1.6rem;}
+.site-footer img{height:2.1rem;}
+.brand__lockup{display:none!important;}
+.brand__word{display:block!important;}
+@media (min-width:48rem){.brand img{height:1.75rem;}}
+/* hero portrait now sits on the Pause gradient: no extra ring needed beyond the variant's own frame */
+.hero-v2__person picture img{background:#F7F1E7;}
