@@ -1,7 +1,9 @@
 /* BoostMe lean v2 - the only script on the page (no libraries, no network).
    1) mobile menu toggle (no-JS: the nav simply stays visible)
    2) sticky-header offset for in-page anchors (close the menu first, then scroll)
-   3) "Show items to confirm" switch: OFF by default. ?confirm=1 turns it on,
+   3) "Show items to confirm" switch: OFF by default, and the chip is hidden when the count is 0.
+      ?confirm=1 turns it on and sets data-review-tools so the chip stays visible
+      even if the switch is turned off (keyboard users can turn it back on).
       ?confirm=0 turns it off, remembered in localStorage. Harmless if the
       page has no mark.confirm items.
    4) Hero photo: default is assets/img/leily.* in the HTML (no JS).
@@ -78,6 +80,9 @@
   try{ var s=localStorage.getItem(KEY); if(s!==null) on=(s==='1'); }catch(e){}
   if(q==='0') on=false; else if(q==='1') on=true;
   apply(on);
+  /* r12 N2: keep the chip in the tab order once review tools have been opened
+     this session (?confirm=1, or confirm already on from localStorage). */
+  if(q==='1'||on) root.setAttribute('data-review-tools','true');
   var lab=document.querySelector('label[for="confirm-toggle"]');
   function confirmLabel(){ var lab=document.querySelector('label[for="confirm-toggle"]'); var n=document.querySelectorAll('mark.confirm').length; var full=lab&&lab.querySelector('.confirm-toggle__full'); if(full) full.textContent='Show items to confirm ('+n+')'; else if(lab) lab.textContent='Show items to confirm ('+n+')'; }
   if(box) box.addEventListener('change',function(){
@@ -108,31 +113,7 @@
       if(img){ img.setAttribute('srcset',map[photo].jpg); img.src=map[photo].src; }
     }
   }
-  /* 5 clients line: default "names" is already in the HTML (no JS). 
-     ?clients=sectors|own|pi swap from <template>s. Unknown values fall back to names.
-     Not persisted. The owners-note footer line hides only for sectors. */
-  var clients=(new URLSearchParams(location.search).get('clients')||'names').toLowerCase();
-  if(clients!=='sectors'&&clients!=='own'&&clients!=='pi'&&clients!=='names') clients='names';
-  var slot=document.getElementById('who-clients');
-  var owners=document.getElementById('owners-note');
-  if(slot&&clients!=='names'){
-    var tplId='clients-'+clients;
-    var whoSec=document.getElementById('who');
-    if(clients==='sectors'&&whoSec&&(whoSec.getAttribute('data-headline')||'a').toLowerCase()==='b') tplId='clients-sectors-b';
-    var tpl=document.getElementById(tplId);
-    if(tpl){ slot.innerHTML=tpl.innerHTML; slot.setAttribute('data-clients',clients); }
-  }
-  if(owners) owners.hidden=(clients==='sectors');
-  /* 6 §2a headline A/B from data-headline, no query-string switch */
-  var who=document.querySelector('#who[data-headline]');
-  if(who){
-    var wkey=(who.getAttribute('data-headline')||'a').toLowerCase();
-    var h2=who.querySelector('#who-h');
-    if(h2&&wkey&&wkey!=='a'){
-      var walt=h2.getAttribute('data-headline-'+wkey);
-      if(walt) h2.textContent=walt;
-    }
-  }
+  /* r13: the ?clients variants and the role-chip headline switch are retired. */
   confirmLabel();
   /* 7 hero headline A/A2/B/C/D from data-headline, no query-string switches */
   var hero=document.querySelector('.hero[data-headline]');

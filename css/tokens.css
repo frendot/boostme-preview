@@ -207,10 +207,10 @@
   --c-hero-grad-4:#F2F25A;   /* 72%  yellow peak                */
   --c-hero-grad-5:#C7DECE;   /* 100% mint (bottom-right)        */
   --grad-hero-v2:linear-gradient(135deg,var(--c-hero-grad-1) 0%,var(--c-hero-grad-2) 32%,var(--c-hero-grad-3) 50%,var(--c-hero-grad-4) 72%,var(--c-hero-grad-5) 100%);
-  /* r10 hero logo lockup (stacked: sign, BoostMe, Coaching): size and play-once timing (spec: ~2.1s, then hold) */
+  /* r10/r11 hero logo lockup (stacked: sign, BoostMe, Coaching in Geist Mono 600/400, widths 692/380): size and play-once timing (~2.1s, then hold) */
   --hero-logo-w:11rem;                       /* mobile / stacked; sits below the proof line so the 320x568 fold is untouched */
   --hero-logo-w-wide:13rem;                  /* two-column layout: centred band above the columns */
-  --hero-logo-ratio:692 / 428.1;
+  --hero-logo-ratio:692 / 424.41;
   --logo-ease:cubic-bezier(.25,.6,.35,1);    /* ease-out, a little gentler at the start than --ease */
   --logo-wing-delay:.2s;   --logo-wing-dur:.2s;     /* arrowhead opens from the tip              */
   --logo-stem-delay:.2s;   --logo-stem-dur:.5s;     /* stem draws down from the tip to the root  */
