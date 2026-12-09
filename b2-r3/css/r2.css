@@ -42,3 +42,9 @@
   .org-stage{grid-template-columns:4rem minmax(0,1.7fr) minmax(0,1.6fr); align-items:start;}
   .org-stage__num{padding-top:.35rem;}
 }
+
+/* Panel fixes (Dec 10, 2026): standalone text links at least 24px tall on small screens (legal pages and 404 load this file, not r3.css) */
+@media (max-width:47.99rem){
+  a.text-link,a.legal-back{display:inline-flex; align-items:center; min-height:1.5rem;}
+  a.legal-back{padding-block:.2rem;}
+}

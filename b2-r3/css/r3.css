@@ -83,3 +83,53 @@
 .booking-note code{font-family:inherit; text-decoration:underline;}
 .booking-note b{font-weight:inherit; text-transform:uppercase; letter-spacing:.04em;}
 .org-stages .org-actions{margin-top:2.5rem}
+
+/* ---- Panel fixes (Dec 10, 2026) ---- */
+/* 11 Outline discovery-call buttons: transparent, Ink text, 1px Ember outline; Ember fill on hover */
+.btn--call,.site-header .btn--call,.hero--v2 .btn--call,
+.org-actions .btn--ghost{background:transparent; color:var(--c-ink); border:1px solid var(--c-ember);}
+.btn--call:hover,.site-header .btn--call:hover,
+.org-actions .btn--ghost:hover{background:var(--c-ember); color:var(--c-ink); border-color:var(--c-ember); text-decoration:none;}
+.signoff-block .btn--call{background:transparent; color:var(--c-oat); border-color:var(--c-ember);}
+.signoff-block .btn--call:hover{background:var(--c-ember); color:var(--c-ink); border-color:var(--c-ember);}
+
+/* 7 Home mobile header: small outline "Book" next to Menu, below 768px */
+.header-actions{display:flex; align-items:center; gap:var(--space-2); margin-left:auto;}
+.header-book{display:none;}
+@media (max-width:47.99rem){
+  .site-header .container > .site-header__bar{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;}
+  .site-header__bar > .site-nav{grid-column:1 / -1;}
+  .header-book{display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; min-width:2.75rem; padding:.4rem .8rem;
+    font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase;}
+  .header-book:hover{text-decoration:none;}
+}
+@media (min-width:48rem){ .header-actions{display:contents;} }
+
+/* 2 Book page: what to expect + email line */
+.book-expect{margin-top:var(--space-5); max-width:var(--measure);}
+.book-expect__h{margin:0 0 var(--space-3);}
+.book-expect__list{margin:0; padding:0; list-style:none; display:grid; gap:var(--space-2);}
+.book-expect__list li{position:relative; padding-left:1.25rem;}
+.book-expect__list li::before{content:"\2192"; position:absolute; left:0; top:0;}
+.booking-email{margin-top:auto; padding-top:var(--space-3);}
+.booking-email a{color:inherit; text-underline-offset:.2em;}
+.book-card .btn{margin-bottom:0;}
+
+/* 4 For you: Our approach */
+.mc-approach__text{max-width:var(--measure);}
+.mc-approach__text > * + *{margin-top:var(--space-4);}
+
+/* 10 Languages near the location line */
+.loc-lang{margin-top:var(--space-2);}
+.signoff-block .cta-panel > p.loc-lang{margin-top:var(--space-2); color:var(--c-oat); opacity:.8;}
+.book-hero .loc-lang{margin-top:var(--space-2);}
+
+/* 14 Standalone text links: at least 24px tall on small screens */
+/* (tap-target rule moved to r2.css) */
+
+/* 13 404 */
+.notfound .legal__body > * + *{margin-top:var(--space-4);}
+.notfound__actions{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4) var(--space-5); margin-top:var(--space-6) !important;}
+
+/* Home hero: quiet subline under the tagline */
+.hero.hero--v2 .entrance__who{margin:clamp(.75rem,.6rem + .6vw,1.25rem) 0 0; font-weight:400; font-size:clamp(1.125rem,.95rem + .6vw,1.5rem); line-height:1.35; letter-spacing:-.005em; color:var(--c-ink); opacity:.78; max-width:40rem;}
