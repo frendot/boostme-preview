@@ -82,3 +82,4 @@
 .booking-note{font-family:var(--font-mono); font-size:var(--fs-xs); line-height:1.5; border:1px dashed var(--c-ink); padding:var(--space-3); width:100%;}
 .booking-note code{font-family:inherit; text-decoration:underline;}
 .booking-note b{font-weight:inherit; text-transform:uppercase; letter-spacing:.04em;}
+.org-stages .org-actions{margin-top:2.5rem}
