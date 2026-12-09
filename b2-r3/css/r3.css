@@ -1,0 +1,84 @@
+/* Round 3: nav + discovery-call button, proof strip, paths, For you / For organizations, book page, white paper download.
+   Brand colors and Geist only. Loaded last. */
+
+/* One discovery-call button everywhere: Ember */
+.btn--call,.site-header .btn--call,.hero--v2 .btn--call{background:var(--c-ember); color:var(--c-ink); border:1px solid var(--c-ember);}
+.btn--call:hover,.site-header .btn--call:hover{background:var(--c-ink); color:var(--c-oat); border-color:var(--c-ink);}
+.btn--call.arrow::after{color:inherit;}
+.signoff-block .btn--call{border-color:var(--c-ember);}
+.signoff-block .btn--call:hover{background:var(--c-oat); color:var(--c-ink); border-color:var(--c-oat);}
+.site-header .btn--call{white-space:nowrap;}
+.site-nav a[aria-current="page"]:not(.btn){text-decoration:underline; text-underline-offset:.35em;}
+@media (min-width:60rem){ .site-nav ul{gap:var(--space-5);} }
+
+/* Footer: two short lists */
+.site-footer__links{display:grid; gap:var(--space-2);}
+.site-footer__nav,.site-footer__legal{display:flex; flex-wrap:wrap; flex-direction:row; gap:var(--space-1) var(--space-5);}
+.site-footer__nav a:hover,.site-footer__legal a:hover{color:var(--c-ember);}
+.site-footer__legal{opacity:.8;}
+.site-footer__small p + p{margin-top:var(--space-2);}
+
+/* Proof strip: credentials + named organizations */
+.proof-strip .container{align-items:center;}
+.proof-strip__main{display:grid; gap:var(--space-4); min-width:0; flex:1 1 auto;}
+.proof__creds{display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-5); margin:0; padding:0; list-style:none;}
+.proof__creds li{position:relative; padding-left:1rem;}
+.proof__creds li::before{content:""; position:absolute; left:0; top:.5em; width:.4rem; height:.4rem; border-radius:50%; background:var(--c-ember);}
+.proof-strip .clients-strip__text{max-width:56rem; font-size:var(--fs-body);}
+
+/* Paths on the home page */
+.cards--2{grid-template-columns:minmax(0,1fr);}
+@media (min-width:48rem){ .cards--2{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.paths .card{min-height:0;}
+.path-steps{margin:0; padding:0; list-style:none; display:grid; gap:var(--space-2); counter-reset:ps;}
+.path-steps li{counter-increment:ps; padding-top:var(--space-2); border-top:1px solid rgba(40,22,41,.28);}
+.path-steps li::before{content:"0" counter(ps) "  "; color:var(--c-ink); opacity:.65;}
+.card__go{margin-top:auto; padding-top:var(--space-3);}
+.card__go .text-link{display:inline-flex;}
+
+/* 7-Week card: one small Mono sentence, no numeral */
+.card__proof{font-family:var(--font-mono); font-size:var(--fs-xs); line-height:1.5; border-top:0; padding-top:0;}
+.card__proof a{text-decoration:underline; text-underline-offset:.2em;}
+
+/* Closing call block: one labeled button per door */
+.call-row{display:flex; flex-wrap:wrap; gap:var(--space-5) var(--space-6); margin-top:var(--space-5);}
+.call-col{display:grid; gap:var(--space-2); justify-items:start;}
+.call-col .label{color:var(--c-oat); opacity:.8;}
+.signoff-block .cta-panel > p.small{margin-top:var(--space-5);}
+
+/* White paper: direct download */
+.wp__action{display:grid; gap:var(--space-3); align-content:start;}
+.wp__meta{font-family:var(--font-mono); font-size:var(--fs-xs); line-height:1.5;}
+.wp__meta a{color:inherit; text-underline-offset:.2em;}
+
+/* For you */
+.mc-hero__text .mc-cta{margin-top:var(--space-5);}
+.mc-how__grid--one{grid-template-columns:minmax(0,1fr); max-width:48rem;}
+.mc-how__col > .mc-cta{margin-top:var(--space-6);}
+.card--offer{display:grid; gap:var(--space-5); padding:var(--space-5); min-height:0;}
+.offer__main,.offer__side{display:flex; flex-direction:column; gap:var(--space-3); min-width:0;}
+.offer__side .card__incl{margin-top:0;}
+@media (min-width:60rem){
+  .card--offer{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:var(--space-7); padding:var(--space-6); align-items:start;}
+}
+.cohort__box{border:1px solid rgba(40,22,41,.35); padding:var(--space-5); display:grid; gap:var(--space-3); max-width:48rem;}
+.cohort__title{font-size:var(--fs-title); letter-spacing:-.015em;}
+.cohort__box p{max-width:none;}
+.cohort__box a:not(.text-link){color:inherit; text-underline-offset:.2em;}
+.quotes--single{grid-template-columns:minmax(0,40rem) !important; margin-top:0;}
+
+/* For organizations */
+.org-actions{margin-top:var(--space-5); margin-bottom:var(--space-2); display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4) var(--space-5);}
+.tailored .mc-nuggets{max-width:var(--measure); font-size:var(--fs-lead); line-height:1.4;}
+
+
+/* Book page */
+.book__title{font-size:clamp(2.25rem,1.5rem + 3.5vw,4.5rem); line-height:1.02; letter-spacing:-.03em; margin-top:var(--space-3); text-wrap:balance;}
+.book-hero .mc-lead{max-width:var(--measure); margin-top:var(--space-4);}
+.book-grid{display:grid; gap:var(--grid-gap); margin:var(--space-6) 0 var(--space-5); padding:0; list-style:none; grid-template-columns:minmax(0,1fr);}
+@media (min-width:48rem){ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.book-card{min-height:0; align-items:flex-start;}
+.book-card:target{outline:2px solid var(--c-ember); outline-offset:-2px;}
+.booking-note{font-family:var(--font-mono); font-size:var(--fs-xs); line-height:1.5; border:1px dashed var(--c-ink); padding:var(--space-3); width:100%;}
+.booking-note code{font-family:inherit; text-decoration:underline;}
+.booking-note b{font-weight:inherit; text-transform:uppercase; letter-spacing:.04em;}
