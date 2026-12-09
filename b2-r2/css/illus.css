@@ -1,0 +1,21 @@
+/* illustrations layer (r13 + illustration direction). Imagery only: no text changes.
+   Image backgrounds are the exact brand tints of their slot (Oat / Sky / Orchid), so each picture sits flush in its card. */
+.illus-fig{margin:0;}
+.illus-fig img{display:block; width:100%; height:auto;}
+/* intro accent: right of the clients line */
+.clients-strip .container{display:flex; align-items:center; justify-content:space-between; gap:var(--space-6);}
+.clients-strip .illus-fig--intro{flex:0 0 15rem; width:15rem;}
+/* offer cards: picture flush to the top and side edges of the card */
+.card > .illus-fig--card{margin:calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-1);}
+.card > .illus-fig--card img{aspect-ratio:4 / 3;}
+.card--wide .card__side > .illus-fig--wide{margin:0 0 var(--space-3);}
+.card--wide .card__side > .illus-fig--wide img{aspect-ratio:16 / 9;}
+/* team / emotions band above the client quotes */
+.illus-fig--band{margin-top:var(--space-5);}
+.illus-fig--band img{aspect-ratio:3 / 1; object-fit:cover;}
+@media (max-width:47.99rem){
+  .clients-strip .container{flex-direction:column; align-items:flex-start; gap:var(--space-4);}
+  .clients-strip .illus-fig--intro{flex-basis:auto; width:10rem;}
+}
+/* P1: the Four Pillars illustration is redrawn with a transparent background (Oat pillars, light clothing),
+   so it sits directly on the Ink wide card. No Sky panel, no inner radius. */

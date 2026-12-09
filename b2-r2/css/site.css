@@ -1,0 +1,398 @@
+/* BoostMe lean - site.css = v3.5 base + components (pruned to what index.html uses) + lean additions.
+   Tokens only: every literal value lives in tokens.css (checked by work/lean/lint_tokens_lean.py). */
+*,
+*::before,
+*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%;}
+body{margin:0;
+  background:var(--color-bg);
+  color:var(--color-text);
+  font-family:var(--font-sans);
+  font-weight:var(--fw-regular);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;}
+img,
+svg{display:block; max-width:100%; height:auto;}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure{margin:0;}
+ul[role="list"],
+ol[role="list"]{list-style:none; padding:0;}
+h1,
+h2,
+h3{font-weight:var(--fw-regular);}
+h1{font-size:var(--fs-display); line-height:var(--lh-display); letter-spacing:var(--ls-display);}
+h2{font-size:var(--fs-h2); line-height:var(--lh-heading); letter-spacing:var(--ls-heading);}
+h3{font-size:var(--fs-title); line-height:var(--lh-heading); letter-spacing:var(--ls-heading);}
+p{max-width:var(--measure);}
+a{color:inherit; text-underline-offset:var(--space-1); text-decoration-thickness:var(--rule-w);}
+:focus-visible{outline:var(--focus-w) solid var(--color-focus); outline-offset:var(--focus-offset);}
+.container{width:100%; max-width:calc(var(--layout-max) + 2 * var(--page-pad)); margin-inline:auto; padding-inline:var(--page-pad); overflow-x:clip;}
+
+.section{padding-block:var(--section-gap-v2);}
+.label{font-family:var(--font-mono);
+  font-size:var(--fs-label);
+  line-height:var(--lh-label);
+  letter-spacing:var(--ls-label);
+  text-transform:uppercase;}
+.lead{font-size:var(--fs-lead); line-height:var(--lh-heading);}
+.ph{outline:var(--rule-w) dashed currentColor; outline-offset:var(--rule-w);}
+.ph:focus-visible{outline:var(--focus-w) solid var(--color-focus); outline-offset:var(--focus-offset);}
+.visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+.skip-link{position:absolute; left:var(--space-4); top:var(--space-4); z-index:10; transform:translateY(calc(-1 * var(--space-10))); background:var(--color-surface-inverse); color:var(--color-text-inverse); padding:var(--btn-pad-y) var(--btn-pad-x);}
+.skip-link:focus{transform:none; outline-color:var(--color-focus-inverse); z-index:100;}
+@media (prefers-reduced-motion:reduce){
+*{transition:none!important; animation:none!important; scroll-behavior:auto!important;}
+}
+.about__grid,
+.cards{grid-template-columns:minmax(0,1fr);}
+.about__grid > *,
+.cards > *{min-width:0;}
+.site-header{border-bottom:var(--rule-w) solid var(--color-rule);}
+.site-header__bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-4); min-height:var(--header-h);}
+.brand{display:inline-flex; align-items:center; text-decoration:none; min-height:var(--tap-min);}
+.brand img{height:var(--logo-h-header); width:auto;}
+.brand__lockup{display:none;}
+.brand__word{display:block;}
+.nav-toggle{font:inherit; font-size:var(--fs-small); color:inherit; background:none; border:0;
+  min-height:var(--tap-min); padding-inline:var(--space-2); cursor:pointer;}
+.js .site-nav{display:none;}
+.js .site-nav[data-open="true"]{display:block;}
+.no-js .nav-toggle{display:none;}
+.site-nav{padding-bottom:var(--space-4); flex-basis:100%;}
+.site-nav ul{display:flex; flex-direction:column; gap:0;}
+.site-nav li{border-top:var(--rule-w) solid var(--color-rule);}
+.site-nav a{display:flex; align-items:center; min-height:var(--tap-min); font-size:var(--fs-small); text-decoration:none;}
+.site-nav .btn{margin-top:var(--space-3);}
+.btn{display:inline-flex; align-items:center; gap:var(--btn-gap);
+  min-height:var(--tap-min); padding:var(--btn-pad-y) var(--btn-pad-x);
+  font-family:var(--font-sans); font-size:var(--fs-small); line-height:var(--lh-label);
+  text-decoration:none; border-radius:var(--radius-none); border:0;
+  transition:filter var(--motion-fast) var(--ease);}
+.btn--accent{background:var(--accent); color:var(--accent-text); border:var(--rule-w) solid var(--color-rule);}
+.btn:hover{text-decoration:underline;}
+.arrow::after{content:"\2192";}
+.arrow{display:inline-flex; gap:var(--btn-gap); align-items:center;}
+.about__grid{display:grid; gap:var(--space-6);}
+.about__grid > div > * + *{margin-top:var(--space-5);}
+.portrait{background:var(--color-surface-1); display:grid; place-items:center; padding:var(--space-6); aspect-ratio:1;}
+.site-footer{border-top:var(--rule-w) solid var(--color-rule); padding-block:var(--space-7);}
+.site-footer__grid{display:grid; gap:var(--space-5);}
+.site-footer img{height:var(--logo-h-footer); width:auto;}
+.site-footer ul{display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-5);}
+.site-footer a{text-decoration:none; display:inline-flex; min-height:var(--tap-min); align-items:center;}
+.site-footer a:hover{text-decoration:underline;}
+@media (min-width:48rem){
+.brand__lockup{display:block;}
+.brand__word{display:none;}
+.nav-toggle{display:none;}
+.js .site-nav,
+.site-nav{display:block; padding-bottom:0; flex-basis:auto;}
+.site-nav ul{flex-direction:row; align-items:center; gap:var(--space-5);}
+.site-nav li{border-top:0;}
+.site-nav .btn{margin-top:0; margin-left:var(--space-3);}
+.site-footer__grid{grid-template-columns:repeat(12,1fr); gap:var(--grid-gap); align-items:end;}
+.site-footer__grid > :first-child{grid-column:1 / span 4;}
+.site-footer__grid > :nth-child(2){grid-column:7 / span 6;}
+}
+@media (min-width:60rem){
+.about__grid{grid-template-columns:repeat(12,1fr); gap:var(--grid-gap); align-items:center;}
+.about__grid > div{grid-column:1 / span 6;}
+.portrait{grid-column:8 / span 5;}
+}
+.hero{padding-block:var(--space-5) var(--space-6); --hero-sign-color:var(--c-citron);}
+.hero__field{position:relative; overflow:hidden; color:var(--c-ink);}
+.hero__text{position:relative; z-index:1;}
+.hero__text > * + *{margin-top:var(--space-5);}
+.hero__text .lead{max-width:var(--measure);}
+.hero__actions{display:flex; flex-wrap:wrap; gap:var(--space-3) var(--space-5); align-items:center;}
+.hero__sign{display:none;}
+.hero[data-visual="corner"] .hero__field{background:var(--color-bg); padding-bottom:0;}
+.hero[data-visual="corner"] .hero__sign{display:block; color:var(--hero-sign-color); width:var(--hero-corner-w-sm); margin-top:var(--space-6); margin-left:auto; margin-right:calc(-1 * var(--hero-corner-crop));}
+.site-header{position:sticky; top:0; z-index:var(--z-header); background:var(--color-bg);}
+[id]{scroll-margin-top:var(--header-offset);}
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth;}
+}
+@media (max-height:31.25rem){
+.site-header{position:static;}
+:root{--header-offset:var(--space-3);}
+}
+@media (min-width:60rem){
+.hero__text{max-width:min(var(--hero-text-max),var(--hero-text-pct));}
+.hero[data-visual="corner"] .hero__field{min-height:var(--hero-min-h); padding-bottom:var(--space-7);}
+.hero[data-visual="corner"] .hero__sign{position:absolute; right:calc(-1 * var(--hero-corner-crop)); bottom:0; width:var(--hero-corner-w); margin:0;}
+}
+.hero__actions{display:flex; flex-wrap:wrap; gap:var(--space-4); align-items:center;}
+.section__h{margin-top:var(--space-3); max-width:var(--layout-max);}
+.small{font-size:var(--fs-xs); line-height:var(--lh-body);}
+.cards{display:grid; gap:var(--grid-gap); margin-top:var(--space-6);}
+.card{display:flex; flex-direction:column; gap:var(--space-3); padding:var(--space-4); min-height:var(--card-min-h); background:var(--color-bg);}
+.card__label{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; padding-bottom:var(--space-2); border-bottom:var(--rule-w) solid currentColor;}
+.card__title{font-size:var(--fs-title); line-height:var(--lh-heading); letter-spacing:var(--ls-heading); margin-top:var(--space-2); hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; word-break:normal;}
+.card p{font-size:var(--fs-small);}
+.card__sign{width:var(--card-sign-w); margin-top:auto; padding-top:var(--space-4);}
+.card--sky{background:var(--c-sky);}
+.card--orchid{background:var(--c-orchid);}
+.card--oat{background:var(--c-oat); outline:var(--rule-w) solid var(--color-rule); outline-offset:calc(-1 * var(--rule-w));}
+.card--dawn{background:var(--grad-dawn); color:var(--c-ink);}
+.quote{margin-top:var(--section-gap); max-width:var(--layout-max);}
+.quote blockquote{margin:0;}
+.quote blockquote p{font-size:var(--fs-quote); line-height:var(--lh-heading); max-width:none;}
+.quote figcaption{margin-top:var(--space-4);}
+.portrait__img{width:var(--portrait-w); aspect-ratio:1; object-fit:cover; border-radius:var(--radius-round);}
+.portrait picture{display:grid; place-items:center;}
+.portrait{grid-template-rows:auto auto; gap:var(--space-4);}
+.portrait__cap{display:flex; flex-direction:column; gap:var(--space-1); justify-self:stretch; border-top:var(--rule-w) solid var(--color-rule); padding-top:var(--space-3);}
+.cta-field{background:var(--grad-soft); padding:var(--space-5); min-width:0; max-width:100%;}
+.cta-panel{background:var(--c-oat); padding:var(--space-6) var(--space-5); max-width:var(--layout-max); min-width:0;}
+.cta-panel > * + *{margin-top:var(--space-4);}
+.signoff{font-size:var(--fs-signoff); line-height:var(--lh-display); letter-spacing:var(--ls-display); margin-top:var(--section-gap); max-width:100%; min-width:0; overflow-x:clip;}
+.site-footer__small{margin-top:var(--space-6); padding-top:var(--space-4); border-top:var(--rule-w) solid var(--color-rule); font-size:var(--fs-xs);}
+.site-footer__small > * + *{margin-top:var(--space-3);}
+.site-footer__small p{max-width:var(--layout-max);}
+.site-footer__legal{display:flex; flex-direction:column;}
+@media (min-width:48rem){
+.cta-field{padding:var(--space-7);}
+.cta-panel{padding:var(--space-7) var(--space-6);}
+.site-footer__legal{flex-direction:column;}
+}
+@media (min-width:60rem){
+.hero[data-visual="corner"] .hero__text{max-width:min(var(--hero-text-max-wide),var(--hero-text-pct-wide));}
+.hero[data-visual="corner"] .hero__sign{width:var(--hero-corner-w-wide);}
+}
+@media (min-width:60rem){
+.hero[data-visual="corner"] .hero__text > :not(h1):not(.label){max-width:min(var(--measure),var(--hero-text-pct));}
+}
+@media (min-width:48rem) and (max-width:59.99rem){
+.portrait{max-width:var(--portrait-max-md);}
+}
+.bio > * + *{margin-top:var(--space-4);}
+.bio p{max-width:var(--measure);}
+.pullquote{margin-top:var(--space-7); max-width:var(--measure);}
+.pullquote blockquote p{overflow-wrap:break-word;}
+.pullquote[hidden],
+.pullquote:has(.pullquote__text:empty){display:none;}
+.about__grid > div{min-width:0;}
+body{overflow-wrap:break-word;}
+h1,
+h2,
+h3,
+.signoff{hyphens:auto; -webkit-hyphens:auto;}
+.btn,
+.arrow{max-width:100%; min-width:0; flex-wrap:wrap; text-align:start; overflow-wrap:anywhere; white-space:normal;}
+.hero__actions > *,
+.site-nav li,
+.site-nav a{min-width:0; max-width:100%;}
+.site-footer__grid{grid-template-columns:minmax(0,1fr);}
+.site-footer__grid > *,
+.site-footer__legal > *,
+.cta-panel > *{min-width:0; max-width:100%;}
+.site-footer img,
+.brand img{max-width:100%; object-fit:contain; object-position:left center;}
+.brand{min-width:0; max-width:100%;}
+.ph{display:inline; overflow-wrap:break-word;}
+@media (min-width:48rem){
+.site-footer__grid{grid-template-columns:repeat(12,minmax(0,1fr));}
+}
+.section.strip{padding-block:var(--space-7); border-top:var(--rule-w) solid var(--color-rule); border-bottom:var(--rule-w) solid var(--color-rule);}
+.strip__cols{display:grid; grid-template-columns:minmax(0,1fr); margin-top:var(--space-5);}
+.strip__cols > li{min-width:0; padding-block:var(--space-4); border-top:var(--rule-w) solid var(--color-rule);}
+.strip__cols > li > * + *{margin-top:var(--space-2);}
+.strip__label{display:flex; align-items:center; gap:var(--space-2);}
+.strip__sign{width:var(--strip-sign-w); height:auto; flex:none;}
+.strip__title{font-size:var(--fs-lead); line-height:var(--lh-heading);}
+.strip__cols p:not(.label){font-size:var(--fs-small);}
+#boost{container-type:inline-size;}
+.cards--pillars{grid-template-columns:minmax(0,1fr);}
+.cards--pillars .card{min-height:var(--pillar-min-h); outline:var(--rule-w) solid var(--c-ink); outline-offset:calc(-1 * var(--rule-w));}
+.cards--pillars .card__title{hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word;}
+/* 2x2 once two titles fit; 4-up only when four fit. @container rem follows the root font size, so a larger root font size does not start 2- or 4-up early (M1). */
+@container (min-width:24rem){
+.cards--pillars{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@container (min-width:60rem){
+.cards--pillars{grid-template-columns:repeat(4,minmax(0,1fr));}
+.cards--pillars .card{min-height:var(--card-min-h);}
+}
+@media (min-width:48rem){
+.strip__cols{grid-template-columns:repeat(3,minmax(0,1fr));}
+.strip__cols > li{border-top:0; padding:0 var(--space-5); border-left:var(--rule-w) solid var(--color-rule);}
+.strip__cols > li:first-child{border-left:0; padding-left:0;}
+}
+/* lean additions: ways-to-work cards (1 column by default, 3-up via a container query on #ways); closing block on the soft Sky-Orchid field */
+ .cards--3 .card{min-height:var(--pillar-min-h);}
+.cards--3 .card__title{margin-top:0; padding-bottom:var(--space-2); border-bottom:var(--rule-w) solid currentColor;}
+.cards--3 .card:has(.card__label) .card__title{margin-top:var(--space-2); padding-bottom:0; border-bottom:0;}
+.strip .label + .strip__cols{margin-top:var(--space-5);}
+.signoff-block .cta-field{background:var(--grad-soft);}
+
+
+/* ======================= lean v2 =======================
+   Airy one-page layout. One vivid accent (Citron) on the CTAs only.
+   Offer and testimonial cards use soft Sky / Orchid / Oat tints, not a second vivid colour. */
+.hero--v2{padding-block:var(--space-6) var(--space-7);}
+.hero--v2{background:var(--grad-hero-v2);}
+.hero-v2{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--hero-v2-gap); align-items:center; grid-template-areas:"person" "text" "logo";}
+.hero-v2__person{grid-area:person; justify-self:center; text-align:center; margin:0; max-width:min(100%,var(--hero-v2-photo-sm)); min-width:0;}
+.hero-v2__text{grid-area:text;}
+/* r10: stacked logo lockup; below the proof line when stacked (keeps the 320x568 fold), centred band above the columns from 768px. */
+.hero-logo{grid-area:logo; justify-self:center; width:var(--hero-logo-w); max-width:100%; min-width:0; color:var(--c-ink); line-height:0;}
+.hero-logo__svg{display:block; width:100%; height:auto; aspect-ratio:var(--hero-logo-ratio);}
+/* r10: Citron fails 3:1 on the yellow belt of the gradient, so the hero CTA is Ink with an Oat label (header Book a call stays Citron). */
+.hero--v2 .btn--accent{background:var(--c-ink); color:var(--c-oat); border-color:var(--c-ink);}
+.hero-v2__person picture img{width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:center; border-radius:var(--radius-round);}
+.hero-v2__name{margin-top:var(--space-3);}
+.hero-v2__text > * + *{margin-top:var(--space-5);}
+.hero--v2 h1{font-size:var(--fs-display-v2); line-height:var(--lh-display); letter-spacing:var(--ls-display); max-width:none; min-width:0; text-wrap:balance; overflow-wrap:break-word; word-break:normal; hyphens:manual; -webkit-hyphens:manual;}
+@media (max-width:24.3125rem){ /* below 390px: 28px (r8 size, kept) */
+.hero--v2 h1{font-size:var(--fs-display-v2-xs);}
+}
+
+.hero-v2__text .lead{max-width:var(--measure);}
+.hero-v2__proof{font-size:var(--fs-small); line-height:var(--lh-body);}
+/* M2: tighten the hero on very narrow or short viewports so the CTA and proof stay above the fold (e.g. 320x568). */
+@media (max-width:22.5rem), (max-height:42rem){
+.hero--v2{padding-block:var(--space-3) var(--space-4);}
+.hero-v2{gap:var(--space-2);}
+.hero-v2__name{margin-top:var(--space-2);}
+.hero-v2__text > * + *{margin-top:var(--space-2);}
+.hero__actions--stack{gap:var(--space-2);}
+}
+@media (min-width:48rem){
+.hero--v2{padding-block:var(--space-8) var(--section-gap-v2);}
+.hero-v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"logo logo" "text person"; gap:var(--space-6) var(--space-8);}
+.hero-logo{width:var(--hero-logo-w-wide);}
+.hero-v2__person{justify-self:end; max-width:min(100%,var(--hero-v2-photo)); min-width:0; text-align:end;}
+.hero-v2__person picture img{width:var(--hero-v2-photo);}
+.hero-v2__text > * + *{margin-top:var(--space-5);}
+.hero--v2 h1{font-size:var(--fs-display-v2-md);}
+}
+/* r11: at short desktop heights (e.g. 1280×720), shrink the lockup band and vertical gaps so the PI badge stays in the fold. Headline size is unchanged. Does not apply below 48rem, so 320×568 and 390×844 stay as in r10. */
+@media (min-width:48rem) and (max-height:45rem){
+.hero--v2{padding-block:var(--space-5) var(--space-6);}
+.hero-v2{row-gap:var(--space-4);}
+.hero-logo{width:var(--hero-logo-w);}
+}
+
+/* Offer cards: 1 column below 60rem, 3 across when there is room. Soft tints only. */
+.cards--3 .card{min-height:var(--pillar-min-h);}
+#ways .section__h{margin-top:var(--space-3);}
+
+/* With Leily: quote + short bio, no second portrait */
+.with-leily{max-width:var(--measure);}
+.with-leily .pullquote{margin-top:0;}
+.with-leily .bio{margin-top:var(--space-6);}
+.with-leily .credentials{margin-top:var(--space-6); display:flex; flex-direction:column; gap:var(--space-2);}
+
+/* Testimonials */
+.quotes{display:grid; gap:var(--grid-gap); margin-top:var(--space-6); grid-template-columns:minmax(0,1fr);}
+.quote-card{display:flex; flex-direction:column; gap:var(--space-4); padding:var(--space-5); min-height:var(--quote-card-min-h); background:var(--c-oat); outline:var(--rule-w) solid var(--color-rule); outline-offset:calc(-1 * var(--rule-w)); min-width:0;}
+.quote-card blockquote{margin:0;}
+.quote-card blockquote p{font-size:var(--fs-lead); line-height:var(--lh-heading); max-width:none;}
+.quote-card figcaption{margin-top:auto; padding-top:var(--space-3); border-top:var(--rule-w) solid var(--color-rule);}
+@media (min-width:60rem){
+.quotes{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+/* Overflow safety */
+.hero-v2__text, .hero-v2__person, .quote-card, .quote-card > *, .with-leily, .credentials{min-width:0; max-width:100%;}
+.hero-v2__person picture img{max-width:100%;}
+
+/* §2a Who she works with: typographic chip rows, Oat + Ink rule, no vivid accent. */
+.role-strip{margin-top:var(--space-6); display:flex; flex-direction:column; gap:var(--space-3);}
+.role-row{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:var(--space-2);}
+.role-row li{background:var(--c-oat); color:var(--c-ink); border:var(--rule-w) solid var(--c-ink); padding:var(--space-2) var(--space-3); font-size:var(--fs-small); line-height:var(--lh-body); min-width:0; overflow-wrap:break-word;}
+.who__clients{margin-top:var(--space-5); max-width:var(--measure);}
+#who .section__h{margin-top:var(--space-3);}
+
+/* §2 path: ordered cards with the growth sign in the gap.
+   3-up is a container query on #ways (rem follows the root font size), so a
+   larger root font size stacks the cards instead of squeezing them in a row.
+   Labels and body use overflow-wrap:normal so they wrap at word boundaries;
+   titles keep hyphens:manual and their soft hyphens.
+   The sign is fully drawn by default (no-JS, prefers-reduced-motion, forced-colors).
+   JS may temporarily hide the stroke and draw it once when a connector is in view.
+   Option 1A: the complete growth sign is turned 90° clockwise in the 3-up row
+   (arrow points right along the path) and 180° when stacked (arrow points down). */
+#ways{container-type:inline-size;}
+.cards--path{gap:calc(var(--card-sign-w) + var(--space-3));}
+.cards--path > li{position:relative;}
+.card__tag{display:inline-block; margin-left:var(--space-2); padding-inline:var(--space-2); border:var(--rule-w) solid currentColor; font-weight:inherit;}
+.card__label,
+.cards--path .card p,
+.card__quote p,
+.card__note{overflow-wrap:normal; word-break:normal; hyphens:manual; -webkit-hyphens:manual;}
+.card__quote{margin:0;}
+.card__quote p{font-size:var(--fs-small); line-height:var(--lh-body);}
+.card__note{margin-top:var(--space-2);}
+.ways__intro{margin-top:var(--space-4); max-width:var(--measure);}
+.ways__close{margin-top:var(--space-6); max-width:var(--measure);}
+.path-connector{position:absolute; left:0; right:0; top:100%; z-index:1; display:flex; align-items:center; justify-content:center; width:var(--card-sign-w); height:auto; margin-inline:auto; margin-top:var(--path-sign-stack-mt); color:var(--c-ink); pointer-events:none;}
+.path-connector__svg{width:100%; height:auto; display:block; aspect-ratio:var(--sign-ratio); transform:rotate(var(--path-sign-rot-stack));}
+.path-connector__stroke{transition:stroke-dashoffset var(--motion-draw) var(--ease);}
+@container (min-width:60rem){
+#ways .cards--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+#ways .cards--path .path-connector{left:100%; right:auto; top:0; bottom:0; margin-inline:0; margin-block:auto; margin-top:0; margin-left:var(--path-sign-row-ml);}
+.path-connector__svg{transform:rotate(var(--path-sign-rot-row));}
+}
+
+/* Hero: small For me / For my team links under the main CTA. */
+.hero__actions--stack{flex-direction:column; align-items:flex-start; gap:var(--space-3);}
+.hero-v2__for{font-size:var(--fs-xs); line-height:var(--lh-body);}
+.hero-v2__for a{min-width:0;}
+.hero-v2__for .ph{padding-inline:var(--space-1);}
+
+/* §2a line under the role chips. */
+.who__teams{margin-top:var(--space-3); font-size:var(--fs-small); line-height:var(--lh-body); max-width:var(--measure);}
+
+/* 2C: Sky badge under Leily's name, compact PI mark, two lines of cert text. */
+.pi-badge{display:inline-flex; align-items:center; gap:var(--space-3); margin-top:var(--space-3); padding:var(--space-2) var(--space-4) var(--space-2) var(--space-3); background:var(--c-sky); color:var(--c-ink); font-size:var(--fs-small); line-height:var(--lh-body); text-align:left; min-width:0; max-width:100%; overflow-wrap:break-word;}
+.pi-badge span{min-width:0; overflow-wrap:break-word;}
+.pi-badge img{height:var(--pi-badge-mark); width:auto; flex:none;}
+@media (max-width:47.99rem){
+.hero-v2__person{max-width:100%; min-width:0;}
+.hero-v2__person picture img{width:var(--hero-v2-photo-sm); max-width:100%; margin-inline:auto;}
+}
+/* Narrow / short viewports win over the 47.99rem photo-sm rule above. */
+@media (max-width:22.5rem), (max-height:42rem){
+.hero-v2__person picture img{width:var(--hero-v2-photo-xs); margin-inline:auto;}
+.pi-badge{margin-top:var(--space-2); padding:var(--space-1) var(--space-3); gap:var(--space-2);}
+.pi-badge img{height:var(--space-6);}
+}
+/* ≤336px: 26px (r8 size, kept) */
+@media (max-width:21rem){
+.hero--v2 h1{font-size:var(--fs-display-v2-xxs);}
+}
+/* Very short and narrow (e.g. 320×568): one step smaller portrait so the CTA, For-links and proof stay in the fold. */
+@media (max-width:22.5rem) and (max-height:36.5rem){
+.hero-v2__person picture img{width:var(--hero-v2-photo-xxs); margin-inline:auto;}
+}
+
+/* r10 logo: play once on load, then hold. Default (no-JS, reduced motion, forced colours) is the complete static lockup. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+html.js .hl-d{stroke-dasharray:1 2; animation:hl-draw var(--hl-dur) var(--logo-ease) var(--hl-delay) backwards;}
+html.js .hl-d-wing{--hl-dur:var(--logo-wing-dur); --hl-delay:var(--logo-wing-delay);}
+html.js .hl-d-stem{--hl-dur:var(--logo-stem-dur); --hl-delay:var(--logo-stem-delay);}
+html.js .hl-d-in{--hl-dur:var(--logo-in-dur); --hl-delay:var(--logo-in-delay);}
+html.js .hl-d-out{--hl-dur:var(--logo-out-dur); --hl-delay:var(--logo-out-delay);}
+html.js .hl-m-wipe{transform-box:fill-box; transform-origin:0 50%; animation:hl-wipe var(--logo-word-dur) var(--logo-ease) var(--logo-word-delay) backwards;}
+html.js .hl-word{animation:hl-fade var(--logo-word-dur) var(--logo-ease) var(--logo-word-delay) backwards;}
+html.js .hl-sub{animation:hl-fade var(--logo-sub-dur) var(--logo-ease) var(--logo-sub-delay) backwards;}
+html.js .hero-logo.is-wait *{animation-play-state:paused;}
+@keyframes hl-draw{from{stroke-dashoffset:1;} to{stroke-dashoffset:0;}}
+@keyframes hl-wipe{from{transform:scaleX(0);} to{transform:scaleX(1);}}
+@keyframes hl-fade{from{opacity:0;} to{opacity:1;}}
+}
+
+@media (forced-colors:active){
+.hero--v2{background:Canvas; background-image:none;}
+.path-connector__stroke{transition:none; stroke-dashoffset:0;}
+.pi-badge{border:var(--rule-w) solid CanvasText; background:Canvas; color:CanvasText;}
+}

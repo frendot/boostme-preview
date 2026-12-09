@@ -1,0 +1,44 @@
+/* B2 round 2: text-only entrance hero, My coaching portrait, Working with organizations page. Brand colors only. */
+/* Entrance hero (b2-r2): title is the dominant element, like Leily's old site.
+   Specific selectors beat .hero--v2 h1 (r15.css sets weight 400 and a 52px size).
+   The embedded Geist tops out at weight 700. */
+.hero.hero--v2{padding-block:clamp(1.25rem,.75rem + 1.2vw,2rem) clamp(3rem,2rem + 4vw,5rem);}
+.entrance{display:grid; gap:0; max-width:none;}
+.hero.hero--v2 h1.entrance__title{font-weight:500; color:var(--c-ember); font-size:min(6.25rem, calc((100vw - 2 * var(--page-pad) - .5rem) / 8.95)); line-height:1; letter-spacing:-.035em; margin:0; text-wrap:nowrap; white-space:nowrap; max-width:none;}
+.hero.hero--v2 .entrance__claim{margin:clamp(1.25rem,.9rem + 1.2vw,2.25rem) 0 0; font-weight:500; color:var(--c-ink); font-size:clamp(1.5rem,1.1rem + 1.6vw,2.375rem); line-height:1.22; letter-spacing:-.02em; max-width:none; text-wrap:pretty;}
+.entrance__claim .hl{color:var(--c-ember);}
+.entrance__lower{margin-top:clamp(2.5rem,1.5rem + 4.5vw,6rem);}
+.entrance__body{margin:0; font-size:clamp(1.0625rem,.95rem + .7vw,1.5rem); line-height:1.45; color:var(--c-ink); max-width:44rem;}
+.entrance__cta{margin-top:clamp(2rem,1.5rem + 1.5vw,3rem); padding-top:var(--space-5); border-top:1px solid rgba(40,22,41,.16);}
+.entrance__cta .hero-cta__label{padding-top:0; border-top:0;}
+/* Logo in the open space right of the approach paragraph and CTA (desktop); hidden on mobile. */
+.entrance__logo{display:none;}
+@media (min-width:60rem){
+  .entrance__lower{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); column-gap:var(--space-7); align-items:center;}
+  .entrance__logo{display:flex; justify-content:center; align-items:center;}
+  .entrance__logo img{display:block; width:min(100%,21rem); height:auto;}
+}
+.org-link{margin-top:var(--space-4);}
+.text-link{font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; text-decoration:none; border-bottom:1px solid var(--c-ink); padding-bottom:.15rem;}
+.text-link:hover{color:var(--c-ember); border-bottom-color:var(--c-ember);}
+/* My coaching: single circular portrait */
+.mc-photo--circle{width:min(100%,22rem);}
+/* Working with organizations */
+.org-hero{padding-block:clamp(3.5rem,2rem + 6vw,7rem) clamp(2.5rem,2rem + 3vw,4rem);}
+.org-label{display:block;}
+.org-label::before{content:""; display:inline-block; width:.55rem; height:.55rem; border-radius:50%; background:var(--c-ember); margin-right:.55rem;}
+.org-title{margin-top:var(--space-4); font-size:clamp(2.5rem,1.5rem + 4.4vw,5.25rem); line-height:1.0; letter-spacing:-.035em; max-width:18ch; text-wrap:balance;}
+.org-intro{margin-top:clamp(2rem,1.5rem + 2vw,3rem); max-width:48rem; display:grid; gap:var(--space-5);}
+.org-intro p{font-size:var(--fs-lead); line-height:1.4; max-width:none;}
+.org-intro__lead{font-weight:600;}
+.org-stages{padding-top:0;}
+.org-list{margin:0; padding:0; list-style:none; display:grid; gap:0;}
+.org-stage{display:grid; gap:var(--space-3) var(--space-6); padding-block:var(--space-6); border-top:1px solid rgba(40,22,41,.35);}
+.org-stage:last-child{border-bottom:1px solid rgba(40,22,41,.35);}
+.org-stage__num{margin:0; font-family:var(--font-mono); font-size:clamp(1.25rem,1rem + 1vw,1.75rem); letter-spacing:var(--ls-label); color:var(--c-ember);}
+.org-stage__title{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.25rem); line-height:1.1; letter-spacing:-.025em; margin:0;}
+.org-stage > p:not(.org-stage__num){font-size:var(--fs-body); line-height:1.5; max-width:46rem;}
+@media (min-width:60rem){
+  .org-stage{grid-template-columns:4rem minmax(0,1.7fr) minmax(0,1.6fr); align-items:start;}
+  .org-stage__num{padding-top:.35rem;}
+}

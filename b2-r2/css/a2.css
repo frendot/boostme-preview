@@ -1,0 +1,37 @@
+/* A2 = r15 slide style, LIGHTER. Founder: "the buttons feel too heavy".
+   Buttons: square (brand guide) Ink outline or quiet Ink. One small Ember button only: the closing "Coaching for you".
+   Ember moves onto a few words, figures, dots and short rules. Brand colors only. */
+:root{--r15-btn-r:0;}
+.btn{border-radius:0; font-weight:400; padding:.55rem 1rem; min-height:2.75rem; letter-spacing:0;}
+/* default action: Ink outline, transparent */
+.btn--accent,.hero--v2 .btn--accent,.site-header .btn--accent,.signoff-block .btn--accent{background:transparent; color:var(--c-ink); border:1px solid var(--c-ink);}
+.btn--accent:hover,.hero--v2 .btn--accent:hover,.site-header .btn--accent:hover{background:var(--c-ink); color:var(--c-oat); border-color:var(--c-ink); text-decoration:none;}
+.arrow::after{color:var(--c-ember);}
+.btn--accent:hover.arrow::after{color:var(--c-oat);}
+/* header: quiet text-style CTA */
+.site-header .btn--accent{min-height:2.5rem; padding:.4rem .9rem; font-size:var(--fs-small);}
+/* closing (on Ink): first button is the single small Ember button; second is an Oat outline */
+.signoff-block .hero-cta__row .btn--accent{color:var(--c-oat); border-color:rgba(247,241,231,.6);}
+.signoff-block .hero-cta__row .btn--accent:hover{background:var(--c-oat); color:var(--c-ink); border-color:var(--c-oat);}
+.signoff-block .hero-cta__row .btn--accent:first-child{background:var(--c-ember); color:var(--c-ink); border-color:var(--c-ember);}
+.signoff-block .hero-cta__row .btn--accent:first-child.arrow::after{color:var(--c-ink);}
+.signoff-block .hero-cta__row .btn--accent:first-child:hover{background:var(--c-oat); border-color:var(--c-oat);}
+.signoff-block .arrow::after{color:inherit;}
+/* white paper submit: quiet Ink */
+.wp-submit.btn{background:var(--c-ink); color:var(--c-oat); border:1px solid var(--c-ink);}
+.wp-submit.btn:hover{background:transparent; color:var(--c-ink);}
+.wp__action{border-color:rgba(40,22,41,.35);}
+/* Ember on words and figures */
+.hl{color:var(--c-ember);}
+.signoff-block .hl{color:var(--c-ember);}
+.section__h::before,.wp__title::before{content:""; display:block; width:2.5rem; height:2px; background:var(--c-ember); margin-bottom:var(--space-4);}
+#testimonials-h::before{display:none;}
+.cards--path > li:nth-child(2){border-top:1px solid var(--c-ink);}
+.card,.card--sky,.card--orchid,.card--oat{border-color:rgba(40,22,41,.45);}
+.card__tag{background:transparent; color:var(--c-ink); border:1px solid var(--c-ink); border-radius:0;}
+.hero-v2__person picture img{outline-color:rgba(40,22,41,.45);}
+.hero-logo__svg > svg{color:var(--c-ink);}        /* calmer hero lockup: Ember lives in the headline word instead */
+.hero-v2__text > .label::before{background:var(--c-ember);}
+@media (max-width:47.99rem){
+  .hero-cta__row .btn{justify-content:space-between;}
+}

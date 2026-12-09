@@ -1,0 +1,39 @@
+/* Sign pattern (Studio Melli brand guide, p.14 "PATTERN – A sign that can open out"):
+   the growth sign from the site's lockup, repeated in interlocking rows (4 signs per row, the next row offset
+   by half a step), Sky strokes on Ink. Tile: assets/logo/sign-pattern-sky.svg (one horizontal step × two rows).
+   Used in the footer only (right side, fading toward the text), at low opacity so it stays faint. Decorative only (pseudo-elements, no content, no pointer events). */
+
+/* 1) Footer: pattern on the right, fading out to the left (before the legal text / small print) and upward. */
+.site-footer{position:relative; isolation:isolate; overflow:hidden;}
+.site-footer > .container{position:relative; z-index:1;}
+.site-footer::after{
+  content:""; position:absolute; top:0; right:0; bottom:0; z-index:0; pointer-events:none;
+  width:26rem;
+  background:url("../assets/logo/sign-pattern-sky.svg") right bottom / auto 7.5rem repeat;
+  opacity:.4;   /* fainter than the first pattern version */
+  -webkit-mask-image:
+    linear-gradient(to left, #000 0%, #000 30%, transparent 85%),
+    linear-gradient(to top, #000 0%, #000 30%, transparent 62%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to left, #000 0%, #000 30%, transparent 85%),
+    linear-gradient(to top, #000 0%, #000 30%, transparent 62%);
+  mask-composite:intersect;
+}
+
+/* Mobile (stacked): smaller signs. Footer: pattern only in the empty band below the small print, lower right.
+ */
+@media (max-width:47.99rem){
+  .site-footer::after{
+    top:auto; height:3rem; width:62%;
+    background-size:auto 4.25rem;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 35%, transparent 100%),
+      linear-gradient(to top, #000 0%, #000 45%, transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 35%, transparent 100%),
+      linear-gradient(to top, #000 0%, #000 45%, transparent 100%);
+    mask-composite:intersect;
+  }
+}
