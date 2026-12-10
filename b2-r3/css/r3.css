@@ -139,7 +139,7 @@
 #ways .card__label .step-no{display:inline-block; margin-right:.8em; padding-right:.8em; border-right:1px solid currentColor; opacity:.7;}
 /* Two step cards side by side on wide screens; Four Pillars (step 3) full width below */
 @container (min-width:60rem){
-  #ways .cards--path{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #ways .cards--path{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 /* Quiet one-to-one line under the three steps */
 .ways__one-to-one{margin-top:var(--space-5); padding-top:var(--space-4); border-top:1px solid rgba(40,22,41,.35); max-width:none; font-size:var(--fs-body); line-height:1.6; text-wrap:pretty;}
@@ -166,3 +166,25 @@
 .sponsored__incl li{position:relative; padding-left:1.25rem;}
 .sponsored__incl li::before{content:"\2013"; position:absolute; left:0; color:var(--c-ink);}
 @media (min-width:48rem){ .sponsored__incl{grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:var(--space-6); align-items:start;} .sponsored__incl ul{grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+/* ---- Four Pillars restyle (Dec 10, 2026): step 3 matches steps 1 and 2 ---- */
+#four-pillars .pillars-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:0; counter-reset:pl;}
+#four-pillars .pillars-grid li{counter-increment:pl; display:grid; grid-template-columns:2rem minmax(0,1fr); column-gap:var(--space-2); padding:var(--space-2) 0; border-top:1px solid rgba(40,22,41,.22); font-size:var(--fs-small); line-height:1.45;}
+#four-pillars .pillars-grid li:last-child{border-bottom:1px solid rgba(40,22,41,.22);}
+#four-pillars .pillars-grid li::before{content:"0" counter(pl); grid-column:1; grid-row:1 / span 2; font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); color:var(--c-ember); padding-top:.2rem;}
+#four-pillars .pillars-grid b{display:block; font-weight:500; font-size:var(--fs-body); letter-spacing:-.005em;}
+#four-pillars .pillars-grid span{display:block;}
+/* Step labels: keep "Step 0n | name" on one line where it fits */
+#ways .card__label{display:flex; align-items:baseline; flex-wrap:wrap;}
+#ways .card__label .step-no{flex:none;}
+#ways .card__label .label-name{white-space:nowrap;}
+@container (min-width:60rem) and (max-width:70rem){
+  #ways .card__label{font-size:.6875rem; letter-spacing:.03em;}
+  #ways .card__label .step-no{margin-right:.5em; padding-right:.5em;}
+}
+@media (max-width:30rem){
+  #ways .card__label{letter-spacing:.03em;}
+  #ways .card__label .step-no{margin-right:.55em; padding-right:.55em;}
+}
+/* Step 3 illustration: Sky panel behind the pillars, matching the colored panels of steps 1 and 2 */
+#four-pillars .illus-fig--pillars{background:var(--c-sky);}
