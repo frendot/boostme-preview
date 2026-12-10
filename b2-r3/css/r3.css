@@ -133,3 +133,36 @@
 
 /* Home hero: quiet subline under the tagline */
 .hero.hero--v2 .entrance__who{margin:clamp(.75rem,.6rem + .6vw,1.25rem) 0 0; font-weight:400; font-size:clamp(1.125rem,.95rem + .6vw,1.5rem); line-height:1.35; letter-spacing:-.005em; color:var(--c-ink); opacity:.78; max-width:40rem;}
+
+/* ---- Org simplify (Dec 10, 2026): three steps ---- */
+/* Step numbers in the card labels */
+#ways .card__label .step-no{display:inline-block; margin-right:.8em; padding-right:.8em; border-right:1px solid currentColor; opacity:.7;}
+/* Two step cards side by side on wide screens; Four Pillars (step 3) full width below */
+@container (min-width:60rem){
+  #ways .cards--path{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* Quiet one-to-one line under the three steps */
+.ways__one-to-one{margin-top:var(--space-5); padding-top:var(--space-4); border-top:1px solid rgba(40,22,41,.35); max-width:none; font-size:var(--fs-body); line-height:1.6; text-wrap:pretty;}
+.ways__one-to-one .quiet-link{margin-left:var(--space-3);}
+.quiet-link{display:inline-flex; align-items:center; gap:.4em; color:var(--c-ink); text-decoration:none; border-bottom:1px solid rgba(40,22,41,.45); padding-bottom:.1rem; white-space:nowrap;}
+.quiet-link:hover{color:var(--c-ember); border-bottom-color:var(--c-ember);}
+
+/* ---- For you: sponsored coaching section ---- */
+.sponsored__head{display:grid; gap:var(--space-4); margin-bottom:var(--space-6);}
+.sponsored__intro{max-width:38rem; font-size:var(--fs-lead); line-height:1.4;}
+@media (min-width:60rem){
+  .sponsored__head{grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--space-8); align-items:end;}
+  .sponsored__head .section__h{margin-bottom:0;}
+}
+.sponsored__points{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-5); counter-reset:sp;}
+.sponsored__points li{counter-increment:sp; padding-top:var(--space-4); border-top:1px solid rgba(40,22,41,.28);}
+.sponsored__points li::before{content:"0" counter(sp); display:block; font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); color:var(--c-ember); margin-bottom:var(--space-3);}
+.sponsored__t{font-size:var(--fs-lead); font-weight:500; letter-spacing:-.01em; margin:0 0 var(--space-2);}
+.sponsored__points p{margin:0; font-size:var(--fs-body); line-height:1.5;}
+@media (min-width:48rem){ .sponsored__points{grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--space-6);} }
+.sponsored__incl{margin-top:var(--space-6); padding:var(--space-5); background:var(--c-sky); display:grid; gap:var(--space-3);}
+.sponsored__incl .card__incl-h{margin:0; border:0; padding:0;}
+.sponsored__incl ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-2) var(--space-6);}
+.sponsored__incl li{position:relative; padding-left:1.25rem;}
+.sponsored__incl li::before{content:"\2013"; position:absolute; left:0; color:var(--c-ink);}
+@media (min-width:48rem){ .sponsored__incl{grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:var(--space-6); align-items:start;} .sponsored__incl ul{grid-template-columns:repeat(2,minmax(0,1fr));} }
