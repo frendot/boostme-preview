@@ -24,7 +24,8 @@ h2{font-size:clamp(35px,4vw,70px)}
 h3{font-size:clamp(26px,2.4vw,42px)}
 img{display:block;max-width:100%;height:auto}
 svg{display:block;width:100%;height:auto}
-button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.on-ink a:focus-visible,.on-ink button:focus-visible,.footer a:focus-visible{outline-color:var(--paper)}
 [hidden]{display:none!important}
 ::selection{background:var(--yellow);color:var(--ink)}
 .nobr{white-space:nowrap}
@@ -42,7 +43,7 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 .header-book{display:none;margin-left:auto;font-size:16px;padding:10px 4px;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 
 /* Buttons and links */
-.button,.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:13px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:16px;line-height:1.3;border:0;box-shadow:none;transition:background .2s,color .2s}
+.button,.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:13px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:16px;line-height:1.3;border:0;box-shadow:none;transition:background .2s,color .2s;white-space:nowrap}
 .button:after,.btn.arrow:after{content:"\2197";font-size:21px;line-height:1}
 .button:hover,.btn:hover{background:var(--yellow);color:var(--ink)}
 .button.light,.on-ink .btn,.on-ink .button{background:var(--yellow);color:var(--ink)}
@@ -232,6 +233,22 @@ dd{margin:0}
 
 @media(min-width:1900px){body{font-size:21px}.site-nav{font-size:18px}.button,.btn{font-size:18px}.about-copy{font-size:24px}}
 
+/* Header: mobile menu up to 946px (nav breakpoint moved from 600px) */
+@media(max-width:946px){
+.site-header{min-height:72px;padding-top:18px;padding-bottom:18px}
+.brand{width:132px}
+.menu-toggle{display:block}
+.header-book{display:block}
+.no-js .header-book{display:none}
+.site-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px var(--pad) 28px;background:var(--sky);box-shadow:none;flex-direction:column;align-items:stretch;gap:0}
+.site-nav.open{display:flex}
+.site-nav a{padding:14px 0}
+.site-nav .button{display:flex;padding:15px 20px;margin-top:12px;font-size:16px}
+.no-js .menu-toggle{display:none}
+.no-js .site-nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px;padding:0;box-shadow:none;background:none}
+.no-js .site-header{flex-wrap:wrap}
+}
+
 @media(max-width:900px){
 .site-header{gap:18px}
 .brand{width:136px}
@@ -258,18 +275,6 @@ dd{margin:0}
 
 @media(max-width:600px){
 body{font-size:17px}
-.site-header{min-height:72px;padding-top:18px;padding-bottom:18px}
-.brand{width:132px}
-.menu-toggle{display:block}
-.header-book{display:block}
-.no-js .header-book{display:none}
-.site-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px var(--pad) 28px;background:var(--sky);box-shadow:none;flex-direction:column;align-items:stretch;gap:0}
-.site-nav.open{display:flex}
-.site-nav a{padding:14px 0}
-.site-nav .button{display:flex;padding:15px 20px;margin-top:12px;font-size:16px}
-.no-js .menu-toggle{display:none}
-.no-js .site-nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:6px 18px;padding:0;box-shadow:none;background:none}
-.no-js .site-header{flex-wrap:wrap}
 .opening{height:400px;max-height:none;min-height:0}
 .opening-meta{top:20px;font-size:12px}
 .opening-meta span:nth-child(2){display:none}
@@ -312,3 +317,30 @@ body{font-size:17px}
 .footer .site-footer__small{line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.replay{visibility:hidden}*,*::before,*::after{transition:none!important}}
+
+/* Grow with other leaders page */
+.grow-hero__illus{margin:0;justify-self:end;width:min(480px,100%)}
+.grow-hero__illus img{width:100%}
+.grow-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;padding:0;margin:44px 0 0;list-style:none}
+.grow-points>li{margin:0!important;min-width:0}
+.grow-points .grow-no{margin-bottom:12px}
+.grow-points h3{font-size:clamp(26px,2vw,32px);margin:0 0 14px}
+.grow-how__grid,.grow-leily__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start}
+.grow-facts{margin:0}
+.grow-facts>div{grid-template-columns:140px 1fr}
+.grow-who__intro{font-size:clamp(19px,1.5vw,24px);max-width:58ch}
+.grow-who__list{max-width:65ch}
+.grow-who__link{margin-top:28px}
+.grow-leily__grid{grid-template-columns:1.6fr 1fr;align-items:center}
+.grow-leily .mc-photo{width:min(320px,100%)}
+@media(max-width:900px){.grow-how__grid{grid-template-columns:1fr;gap:36px}}
+@media(max-width:600px){
+.grow-points{grid-template-columns:1fr;gap:36px;margin-top:32px}
+.grow-leily__grid{grid-template-columns:1fr;gap:36px}
+.grow-hero__illus{justify-self:start;width:min(340px,100%)}
+.grow-facts>div{grid-template-columns:110px 1fr}
+}
+
+/* CTO audit M2: button labels on one line; two-column grids collapse at 900px; below 420px allow wrap again */
+@media(max-width:900px){.contact,.book-grid,.paper-section,.wp__inner{grid-template-columns:1fr;gap:28px}}
+@media(max-width:420px){.button,.btn{white-space:normal}}
