@@ -106,6 +106,10 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 .mission blockquote p{max-width:none}
 .about-copy .creds{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px}
 .mission__by{margin-top:18px;letter-spacing:.07em}
+/* Bio merge: clients illustration moved under the bio, standing on the About block bottom edge (transparent padding below the feet, 38/480 of the image height, trimmed) */
+.about-copy{align-content:stretch}.about-illus{margin-top:auto}
+.about-illus{width:200px;justify-self:end;align-self:end;margin-bottom:calc(-96px - 15.83px)}
+@media(max-width:600px){.about-illus{width:170px;justify-self:start;margin-bottom:calc(-56px - 13.46px)}}
 .quote-section{padding:64px var(--pad) 0}
 .quote-section .illus--ground{max-width:1100px;margin:56px auto 0}
 .quote-section{overflow:hidden}
