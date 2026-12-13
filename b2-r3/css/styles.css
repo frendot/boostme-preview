@@ -272,7 +272,7 @@ body{font-size:17px}
 .no-js .site-header{flex-wrap:wrap}
 .opening{height:400px;max-height:none;min-height:0}
 .opening-meta{top:20px;font-size:12px}
-.opening-meta span:last-child{display:none}
+.opening-meta span:nth-child(2){display:none}
 .opening-controls{bottom:15px}
 .home-intro{grid-template-columns:1fr;padding-top:46px;padding-bottom:48px;gap:30px}
 .home-intro h1{max-width:14ch;font-size:52px}
