@@ -435,3 +435,12 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 }
 @media(min-width:901px){.home-intro .actions{gap:10px}.home-intro .actions .button{padding-left:16px;padding-right:16px;gap:10px}}
 @media(min-width:520px) and (max-width:946px){.header-book{max-width:none;white-space:nowrap}}
+
+/* Pass 2: two testimonials, At a glance strip, L&D note */
+.quote-section .quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.glance{padding-top:48px;padding-bottom:48px}
+.glance__h{margin:0 0 26px}
+.ld-note{margin-top:56px;max-width:62ch}
+.ld-note__h{font-size:clamp(24px,2.2vw,34px);margin:0 0 14px}
+.service-page .ld-note p{max-width:60ch}
+@media(max-width:600px){.quote-section .quotes{grid-template-columns:1fr}.glance{padding-top:36px;padding-bottom:36px}}
