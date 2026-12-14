@@ -76,9 +76,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .no-js .replay{visibility:hidden}
 .home-intro{padding:80px var(--pad) 88px;display:grid;grid-template-columns:1fr 1fr;gap:8vw}
 .home-intro h1{font-size:clamp(45px,5.6vw,99px);max-width:13ch}
-.home-intro .intro-copy{align-self:end}
+.home-intro .intro-copy{align-self:start}
 .intro-copy p{font-size:clamp(19px,1.5vw,25px);max-width:39ch}
-.intro-copy .actions{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap}
 .section-heading{padding:24px var(--pad) 40px}
 .service-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .door{padding:48px clamp(24px,3vw,var(--pad));background:var(--sky);display:flex;flex-direction:column;align-items:flex-start;gap:22px}
@@ -160,7 +159,6 @@ main:not(.home) + .footer{padding-top:40px}
 .service-page ul:not(.quotes):not([role="list"]),.service-page ol:not([role="list"]){padding-left:22px;margin:18px 0 25px}
 .service-page .card__incl ul,.service-page .sponsored__incl ul,.book-expect__list,.mc-card ul{padding-left:22px;margin:14px 0 0}
 .service-page li ul{list-style:disc}
-.service-page .card__pillars{list-style:none}
 .service-page h2.label,.service-page h2.card__label{font:400 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;max-width:none}
 .book-expect__h{max-width:none!important;margin-bottom:6px!important}
 .site-nav .button[aria-current]{text-decoration:none;background:var(--yellow);color:var(--ink)}
@@ -169,8 +167,7 @@ main:not(.home) + .footer{padding-top:40px}
 .card__facts>div{display:grid;grid-template-columns:110px 1fr;gap:15px}
 .card__facts dt{padding-top:4px}
 dd{margin:0}
-.card__note,.card__proof,.small{font-size:15px}
-.card__proof{margin-top:24px}
+.card__note,.small{font-size:15px}
 .sponsored__intro{font-size:clamp(19px,1.5vw,24px);max-width:55ch}
 .sponsored__points,.mc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 56px;padding:0;margin:44px 0 0;list-style:none}
 .sponsored__points>li,.mc-cards>li{margin:0!important;min-width:0}
@@ -195,22 +192,18 @@ dd{margin:0}
 .ways__intro{font-size:clamp(19px,1.5vw,24px);max-width:58ch}
 .cards--3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;list-style:none;padding:0;margin:48px 0 0}
 .cards--3>li{margin:0!important;min-width:0}
-.cards--3 .illus-fig{margin:0 0 22px;aspect-ratio:4/3;display:flex;align-items:flex-end;overflow:hidden;padding:24px 18px 0;background:var(--sky)}
-.cards--3 .card--orchid .illus-fig{background:var(--pink)}
-.cards--3 .illus-fig img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.cards--3 .illus-fig{margin:0 0 22px;aspect-ratio:4/3;display:flex;align-items:flex-end}
+.cards--3 .illus-fig img{width:100%;height:100%;object-fit:contain}
 #seven-week .illus-fig img{transform:translateY(10%)}
 .illus-fig--pillars img{transform:translateY(12.3%) scale(1.06);transform-origin:center bottom}
 .cards--3 .card__label{display:flex;gap:14px;flex-wrap:wrap}
 .cards--3 .card__title{font-size:clamp(29px,2.4vw,42px)}
-.card__pillars{list-style:none;padding:0!important;margin:22px 0;display:grid;gap:16px}
-.card__pillars li{margin:0!important}
-.card__pillars b{display:block;margin-bottom:4px;font-size:19px}
-.card__pillars span{font-size:16px}
-.ways__one-to-one{margin-top:48px!important;max-width:none}
-.ways__one-to-one .quiet-link{margin-left:8px}
 .wp__inner{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
 .wp__title{font-size:clamp(30px,3vw,52px)}
 .wp__meta{margin-top:14px}
+.wp__facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px;max-width:52ch}
+.wp__facts li{position:relative;padding-left:26px;font-size:clamp(17px,1.25vw,20px);line-height:1.45}
+.wp__facts li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--yellow)}
 /* Book */
 .book-expect{margin:36px 0 0}
 .service-page>section.book-options{padding:56px 0 64px}
@@ -372,14 +365,12 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .recog h2{grid-column:1;margin:0;max-width:19ch;font-size:clamp(32px,3.4vw,58px)}
 .recog__list{grid-column:2;list-style:none;margin:0;padding:0;display:grid;gap:22px}
 .recog .recog__list li{margin:0!important;font-size:clamp(20px,1.7vw,27px);line-height:1.3;letter-spacing:-.01em}
-.recog .recog__close{grid-column:2;margin-top:34px;max-width:36ch;font-size:clamp(19px,1.5vw,24px)}
 .service-page .recog h2{margin:0;max-width:19ch}
 
 /* Format panel: one coloured band, definition list, no lines */
 .facts{padding:56px 0}
 .facts .container{padding:0 var(--pad)}
 .facts__list{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 40px}
-.facts__list--5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .facts__list>div{display:block;min-width:0}
 .facts__list dt{margin-bottom:10px}
 .facts__list dd{font-size:clamp(19px,1.5vw,24px);line-height:1.3;letter-spacing:-.01em}
@@ -394,17 +385,16 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .faq details p{max-width:60ch;padding:0 0 24px}
 .faq details[open]{padding-bottom:4px}
 
-@media(max-width:1100px){.facts__list,.facts__list--5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.facts__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
 .recog .container{grid-template-columns:1fr}
-.recog h2,.recog .recog__list,.recog .recog__close{grid-column:1}
+.recog h2,.recog .recog__list{grid-column:1}
 .recog .recog__list{margin-top:28px;gap:18px}
-.recog .recog__close{margin-top:26px}
 }
 @media(max-width:600px){
 .recog{padding:48px 0}
 .facts{padding:44px 0}
-.facts__list,.facts__list--5{grid-template-columns:1fr;gap:26px}
+.facts__list{grid-template-columns:1fr;gap:26px}
 }
 
 /* Header fit for the full label "Book a free discovery call" */
@@ -433,7 +423,6 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .door{padding-left:var(--pad);padding-right:var(--pad)}
 .home-intro .intro-copy p{font-size:18px}
 }
-@media(min-width:901px){.home-intro .actions{gap:10px}.home-intro .actions .button{padding-left:16px;padding-right:16px;gap:10px}}
 @media(min-width:520px) and (max-width:946px){.header-book{max-width:none;white-space:nowrap}}
 
 /* Pass 2: two testimonials, At a glance strip, L&D note */
@@ -462,3 +451,10 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .service-page .about-creds__list{list-style:none;margin:0;padding:0;display:grid;gap:18px;max-width:70ch}
 .service-page .about-creds__list li{margin:0;font-size:clamp(20px,1.7vw,27px);line-height:1.3;letter-spacing:-.01em}
 @media(max-width:900px){.pc .container{grid-template-columns:1fr}.service-page .pc h2{margin-bottom:26px;max-width:none}}
+
+/* Pass 4: peer cohort merged into For you */
+.peer-cohort__head{margin-bottom:8px}
+.peer-cohort .peer-block{margin-top:56px}
+.peer-block__h{font-size:clamp(26px,2.2vw,38px);margin:10px 0 20px;max-width:24ch}
+.peer-cohort .pc .pc__body{max-width:70ch}
+.peer-leily>p:not(.label){max-width:70ch;font-size:clamp(17px,1.25vw,20px)}
